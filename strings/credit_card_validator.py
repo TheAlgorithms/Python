@@ -75,7 +75,7 @@ def validate_credit_card_number(credit_card_number: str) -> bool:
     False
     """
     error_message = f"{credit_card_number} is an invalid credit card number because"
-    if not credit_card_number.isdigit():
+    if not (credit_card_number.isascii() and credit_card_number.isdigit()):
         print(f"{error_message} it has nonnumerical characters.")
         return False
 
