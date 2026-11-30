@@ -39,7 +39,9 @@ def snake_to_camel_case(input_str: str, use_pascal: bool = False) -> str:
 
     words_to_capitalize = words[start_index:]
 
-    capitalized_words = [word[0].upper() + word[1:] for word in words_to_capitalize]
+    capitalized_words = [
+        word[0].upper() + word[1:] for word in words_to_capitalize if word
+    ]
 
     initial_word = "" if use_pascal else words[0]
 
