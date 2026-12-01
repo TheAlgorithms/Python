@@ -63,15 +63,17 @@ def insert_interval(
     res = []
     start, end = new_interval
     i = 0
-    while i< len(intervals) and intervals[i][1]<start:  # Add intervals that end before the new interval starts
+    while (
+        i < len(intervals) and intervals[i][1] < start
+    ):  # Add intervals that end before the new interval starts
         res.append(intervals[i][:])
-        i+=1
-    while i < len(intervals) and intervals[i][0]<=end:  # Merge overlapping intervals
-        start=min(start, intervals[i][0])
-        end=max(end, intervals[i][1])
-        i+=1
+        i += 1
+    while i < len(intervals) and intervals[i][0] <= end:  # Merge overlapping intervals
+        start = min(start, intervals[i][0])
+        end = max(end, intervals[i][1])
+        i += 1
     res.append([start, end])
-    while i<len(intervals):  # Add remaining interval
+    while i < len(intervals):  # Add remaining interval
         res.append(intervals[i][:])
-        i+=1
+        i += 1
     return res
