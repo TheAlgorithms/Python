@@ -53,6 +53,10 @@ def num_digits_fast(n: int) -> int:
     1
     >>> num_digits_fast(-123456)
     6
+    >>> num_digits_fast(999999999999999)
+    15
+    >>> num_digits_fast(9999999999999999999)
+    19
     >>> num_digits_fast('123')  # Raises a TypeError for non-integer input
     Traceback (most recent call last):
         ...
@@ -60,7 +64,17 @@ def num_digits_fast(n: int) -> int:
     """
     if not isinstance(n, int):
         raise TypeError("Input must be an integer")
-    return 1 if n == 0 else math.floor(math.log10(abs(n)) + 1)
+    n = abs(n)
+    if n == 0:
+        return 1
+    digits = math.floor(math.log10(n)) + 1
+    # float rounding near powers of 10 can be off by one;
+    # integer powers of 10 are exact, so check and correct:
+    while 10**digits <= n:
+        digits += 1
+    while digits > 1 and 10 ** (digits - 1) > n:
+        digits -= 1
+    return digits
 
 
 def num_digits_faster(n: int) -> int:
