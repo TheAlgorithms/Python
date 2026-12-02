@@ -3,6 +3,7 @@ from sklearn import datasets
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
+
 class LogisticRegression:
     def __init__(self, lr=0.001, n_iters=1000):
         self.lr = lr
@@ -36,10 +37,13 @@ class LogisticRegression:
         class_pred = [0 if y <= 0.5 else 1 for y in y_pred]
         return class_pred
 
+
 if __name__ == "__main__":
     bc = datasets.load_breast_cancer()
     X, y = bc.data, bc.target
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=1234)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=1234
+    )
 
     clf = LogisticRegression(lr=0.0001, n_iters=1000)
     clf.fit(X_train, y_train)
