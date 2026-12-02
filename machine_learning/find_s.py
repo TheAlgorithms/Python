@@ -39,7 +39,12 @@ def find_s(concepts: list[list[str]], target: list[str]) -> list[str]:
 
 
 def main() -> None:
-    """Demonstrate the Find-S algorithm."""
+    """
+    Demonstrate the Find-S algorithm.
+
+    >>> main()
+    Final hypothesis: ['sunny', 'warm', '?', 'strong', '?', '?']
+    """
     concepts = [
         ["sunny", "warm", "normal", "strong", "warm", "same"],
         ["sunny", "warm", "high", "strong", "warm", "same"],
