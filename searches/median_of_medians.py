@@ -47,14 +47,9 @@ def median_of_medians(arr: list) -> int:
 
     if len(arr) <= 5:
         return median_of_five(arr)
-    medians = []
-    i = 0
-    while i < len(arr):
-        if (i + 4) <= len(arr):
-            medians.append(median_of_five(arr[i:].copy()))
-        else:
-            medians.append(median_of_five(arr[i : i + 5].copy()))
-        i += 5
+    medians = [
+        median_of_five(arr[start : start + 5]) for start in range(0, len(arr), 5)
+    ]
     return median_of_medians(medians)
 
 
