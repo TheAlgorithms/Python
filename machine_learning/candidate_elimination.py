@@ -28,7 +28,7 @@ def candidate_elimination(
     [['sunny', '?', '?', '?', '?', '?'], ['?', 'warm', '?', '?', '?', '?']]
     """
     specific_h = concepts[0].copy()
-    general_h = [["?" for i in range(len(specific_h))] for i in range(len(specific_h))]
+    general_h = [["?" for _ in range(len(specific_h))] for _ in range(len(specific_h))]
 
     for i, h in enumerate(concepts):
         if target[i].lower() == "yes":
@@ -46,7 +46,7 @@ def candidate_elimination(
 
     empty_hypothesis = ["?" for _ in range(len(specific_h))]
     indices = [i for i, val in enumerate(general_h) if val == empty_hypothesis]
-    for i in indices:
+    for _ in indices:
         general_h.remove(empty_hypothesis)
 
     return specific_h, general_h
@@ -56,9 +56,10 @@ def main() -> None:
     """
     Demonstrate the Candidate Elimination algorithm.
 
-    >>> main()
+    >>> main()  # doctest: +NORMALIZE_WHITESPACE
     Final Specific_h: ['sunny', 'warm', '?', 'strong', '?', '?']
-    Final General_h: [['sunny', '?', '?', '?', '?', '?'], ['?', 'warm', '?', '?', '?', '?']]
+    Final General_h: [['sunny', '?', '?', '?', '?', '?'],
+                      ['?', 'warm', '?', '?', '?', '?']]
     """
     concepts = [
         ["sunny", "warm", "normal", "strong", "warm", "same"],
