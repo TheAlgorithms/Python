@@ -1,4 +1,4 @@
-import sys
+from collections import deque
 
 
 def minimum_subarray_sum(target: int, numbers: list[int]) -> int:
@@ -41,22 +41,25 @@ def minimum_subarray_sum(target: int, numbers: list[int]) -> int:
     """
     if not numbers:
         return 0
-    if target == 0 and target in numbers:
-        return 0
     if not isinstance(numbers, (list, tuple)) or not all(
         isinstance(number, int) for number in numbers
     ):
         raise ValueError("numbers must be an iterable of integers")
 
-    left = right = curr_sum = 0
-    min_len = sys.maxsize
+    min_len = len(numbers) + 1
+    prefix_sum = 0
+    candidates = deque([(0, 0)])
 
-    while right < len(numbers):
-        curr_sum += numbers[right]
-        while curr_sum >= target and left <= right:
-            min_len = min(min_len, right - left + 1)
-            curr_sum -= numbers[left]
-            left += 1
-        right += 1
+    for end, number in enumerate(numbers, start=1):
+        prefix_sum += number
+        while candidates and prefix_sum - candidates[0][1] >= target:
+            start, _ = candidates.popleft()
+            min_len = min(min_len, end - start)
 
-    return 0 if min_len == sys.maxsize else min_len
+        # A later start with a smaller or equal prefix sum always gives a
+        # shorter subarray with at least as large a sum.
+        while candidates and candidates[-1][1] >= prefix_sum:
+            candidates.pop()
+        candidates.append((end, prefix_sum))
+
+    return min_len if min_len <= len(numbers) else 0
