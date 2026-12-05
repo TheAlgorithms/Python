@@ -148,8 +148,9 @@ class Operations:
             >>> Operations.string_to_bitset(' ')
             ['0', '0', '1', '0', '0', '0', '0', '0']
         """
-        return list("".join(format(ord(char), "08b") for char in string))
-
+return list(
+    "".join(format(byte, "08b") for byte in string.encode("utf-8"))
+)
     @staticmethod
     def pad_right_to_multiple_of_n(bitset: list, length: int) -> list:
         """
@@ -262,10 +263,10 @@ class Operations:
 '0', '0', '0', '1', '0', '1', '0', '1', '1', '0'])
             'DV'
         """
-        return "".join(
-            chr(int("".join(bitset[i : i + 8]), 2)) for i in range(0, len(bitset), 8)
-        )
-
+       return bytes(
+    int("".join(bitset[i : i + 8]), 2)
+    for i in range(0, len(bitset), 8)
+).decode("utf-8")
     @staticmethod
     def xor(bitset1: list, bitset2: list) -> list:
         """
