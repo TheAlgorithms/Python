@@ -147,6 +147,8 @@ class Operations:
             16
             >>> Operations.string_to_bitset(' ')
             ['0', '0', '1', '0', '0', '0', '0', '0']
+            >>> len(Operations.string_to_bitset("€"))
+24
         """
 return list(
     "".join(format(byte, "08b") for byte in string.encode("utf-8"))
@@ -262,6 +264,8 @@ return list(
             >>> Operations.bitset_to_string(['0', '1', '0', '0', '0', '1',\
 '0', '0', '0', '1', '0', '1', '0', '1', '1', '0'])
             'DV'
+            >>> Operations.bitset_to_string(Operations.string_to_bitset("€"))
+'€'
         """
        return bytes(
     int("".join(bitset[i : i + 8]), 2)
