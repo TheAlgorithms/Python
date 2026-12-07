@@ -65,6 +65,7 @@ to human maintainers scanning the thread:
   and those autolinks are colored — **purple = merged, red = closed, green = open** —
   so the maintainer can see merge/close progress at a glance. A bare `#14813` at the
   start of a line does not autolink.
+
 - **Merging a PR that closes an issue also closes the issue's other open PRs**, so
   fold the duplicates into one autoclose statement rather than listing the winner
   alone:

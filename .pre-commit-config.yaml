@@ -29,18 +29,18 @@ repos:
           - tomli
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: v2.30.3
+    rev: v2.31.4
     hooks:
       - id: pyproject-fmt
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.3
+    rev: v0.17.6
     hooks:
       - id: ruff-check
       - id: ruff-format
 
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.2
+    rev: v0.3.11
     hooks:
       - id: rumdl-fmt
       - id: rumdl
@@ -55,7 +55,7 @@ repos:
         pass_filenames: false
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.6
+    rev: 0.13.13
     hooks:
       - id: uv-lock
 
@@ -65,7 +65,7 @@ repos:
       - id: validate-pyproject
 
   - repo: https://github.com/15r10nk/matchify
-    rev: v0.3.0
+    rev: v0.3.1
     hooks:
       - id: matchify
         exclude: ^data_structures/linked_list/doubly_linked_list\.py$

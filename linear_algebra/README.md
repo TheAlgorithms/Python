@@ -12,16 +12,27 @@ This module contains classes and functions for doing linear algebra.
   - This class represents a vector of arbitrary size and related operations.
 
     **Overview of the methods:**
+
   - constructor(components) : init the vector
+
   - set(components) : changes the vector components.
+
   - \_\_str\_\_() : toString method
+
   - component(i): gets the i-th component (0-indexed)
+
   - \_\_len\_\_() : gets the size / length of the vector (number of components)
+
   - euclidean_length() : returns the eulidean length of the vector
+
   - operator + : vector addition
+
   - operator - : vector subtraction
+
   - operator * : scalar multiplication and dot product
+
   - copy() : copies this vector and returns it
+
   - change_component(pos,value) : changes the specified component
 - function zero_vector(dimension)
   - returns a zero vector of 'dimension'
@@ -38,15 +49,24 @@ This module contains classes and functions for doing linear algebra.
   - This class represents a matrix of arbitrary size and operations on it.
 
     **Overview of the methods:**
+
   - \_\_str\_\_() : returns a string representation
+
   - operator * : implements the matrix vector multiplication
     implements the matrix-scalar multiplication.
+
   - change_component(x, y, value) : changes the specified component.
+
   - component(x, y) : returns the specified component.
+
   - width() : returns the width of the matrix
+
   - height() : returns the height of the matrix
+
   - determinant() : returns the determinant of the matrix if it is square
+
   - operator + : implements the matrix-addition.
+
   - operator - : implements the matrix-subtraction
 - function square_zero_matrix(N)
   - returns a square zero-matrix of dimension NxN
