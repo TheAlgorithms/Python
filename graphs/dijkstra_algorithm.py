@@ -2,7 +2,6 @@
 # Author: Shubham Malik
 # References: https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm
 
-import math
 import sys
 
 # For storing the vertex set to retrieve node with the lowest distance
@@ -98,7 +97,20 @@ class PriorityQueue:
         [(10, 'A'), (15, 'B')]
         >>> priority_queue_test.insert((5, 'C'))
         >>> priority_queue_test.array
-        [(5, 'C'), (10, 'A'), (15, 'B')]
+        [(5, 'C'), (15, 'B'), (10, 'A')]
+        >>> pq = PriorityQueue()
+        >>> for item in [
+        ...     (1, 'A'),
+        ...     (2, 'B'),
+        ...     (50, 'C'),
+        ...     (5, 'D'),
+        ...     (55, 'E'),
+        ...     (60, 'F'),
+        ...     (10, 'G'),
+        ... ]:
+        ...     pq.insert(item)
+        >>> all(pq.array[pq.par(i)][0] <= pq.array[i][0] for i in range(1, pq.cur_size))
+        True
         """
         self.pos[tup[1]] = self.cur_size
         self.cur_size += 1
@@ -162,11 +174,13 @@ class PriorityQueue:
         >>> priority_queue_test.par(1)
         0
         >>> priority_queue_test.par(2)
+        0
+        >>> priority_queue_test.par(3)
         1
         >>> priority_queue_test.par(4)
-        2
+        1
         """
-        return math.floor(i / 2)
+        return (i - 1) // 2
 
     def swap(self, i, j) -> None:
         """
