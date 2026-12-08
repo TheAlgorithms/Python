@@ -15,7 +15,13 @@ def prime_factors(n: int) -> list:
     Traceback (most recent call last):
         ...
     ValueError: Only positive integers have prime factors
+    >>> prime_factors('5')
+    Traceback (most recent call last):
+        ...
+    ValueError: Only positive integers have prime factors
     """
+    if not isinstance(n, int):
+        raise ValueError("Only positive integers have prime factors")
     if n <= 0:
         raise ValueError("Only positive integers have prime factors")
     pf = []
@@ -43,7 +49,13 @@ def number_of_divisors(n: int) -> int:
     Traceback (most recent call last):
         ...
     ValueError: Only positive numbers are accepted
+    >>> number_of_divisors('5')
+    Traceback (most recent call last):
+        ...
+    ValueError: Only positive numbers are accepted
     """
+    if not isinstance(n, int):
+        raise ValueError("Only positive numbers are accepted")
     if n <= 0:
         raise ValueError("Only positive numbers are accepted")
     div = 1
@@ -75,7 +87,13 @@ def sum_of_divisors(n: int) -> int:
     Traceback (most recent call last):
         ...
     ValueError: Only positive numbers are accepted
+    >>> sum_of_divisors('5')
+    Traceback (most recent call last):
+        ...
+    ValueError: Only positive numbers are accepted
     """
+    if not isinstance(n, int):
+        raise ValueError("Only positive numbers are accepted")
     if n <= 0:
         raise ValueError("Only positive numbers are accepted")
     s = 1
@@ -107,12 +125,18 @@ def euler_phi(n: int) -> int:
     Traceback (most recent call last):
         ...
     ValueError: Only positive numbers are accepted
+    >>> euler_phi('5')
+    Traceback (most recent call last):
+        ...
+    ValueError: Only positive numbers are accepted
     """
+    if not isinstance(n, int):
+        raise ValueError("Only positive numbers are accepted")
     if n <= 0:
         raise ValueError("Only positive numbers are accepted")
     s = n
     for x in set(prime_factors(n)):
-        s *= (x - 1) / x
+        s = s * (x - 1) // x
     return int(s)
 
 
