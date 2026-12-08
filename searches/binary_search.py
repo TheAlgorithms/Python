@@ -214,6 +214,12 @@ def binary_search(sorted_collection: list[int], item: int) -> int:
     2
     >>> binary_search([0, 5, 7, 10, 10, 10], 10)
     3
+    >>> binary_search([], 1)
+    -1
+    >>> binary_search([0, 5, 7, 10, 15], -1)
+    -1
+    >>> binary_search([0, 5, 7, 10, 15], 100)
+    -1
     """
     if any(a > b for a, b in pairwise(sorted_collection)):
         raise ValueError("sorted_collection must be sorted in ascending order")
