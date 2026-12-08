@@ -114,7 +114,7 @@ def find_target_variable(values: dict[str, float]) -> str:
 def boyles_law(values: dict[str, float]) -> dict[str, str]:
     """
 
-    Function calculates the the unknown pressure or volume using Boyle's law.
+    Function calculates the unknown pressure or volume using Boyle's law.
     Function takes a dictionary as an input. It contains values for respective
     pressure and volumes and computes the required value and returns it as
     output
