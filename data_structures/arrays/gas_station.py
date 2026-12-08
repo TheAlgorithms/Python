@@ -28,7 +28,7 @@ def can_complete_circuit(gas_stations: list[GasStation]) -> int:
     >>> can_complete_circuit(test_stations[2])
     4
     """
-    total_gas = sum(station.gas - station.cost for station in gas_stations)
+    total_gas = 0
     current_gas: int = 0
     start_station = 0
     for i, gas_station in enumerate(gas_stations):
