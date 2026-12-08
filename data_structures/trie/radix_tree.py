@@ -63,21 +63,21 @@ class RadixNode:
         - myprefix   (leaf)
         -- A   (leaf)
         --- A   (leaf)
+
+        >>> root = RadixNode()
+        >>> root.insert_many(['bbac', 'bbb', 'bbaa'])
+        >>> root.find('bba'), root.find('bbaa')
+        (False, True)
         """
         ## Handle the Case where the word is empty by using an if branch
         if word == "":
             self.is_leaf = True
             return
 
-        # Case 1: If the word is the prefix of the node
-        # Solution: We set the current node as leaf
-        if self.prefix == word and not self.is_leaf:
-            self.is_leaf = True
-
-        # Case 2: The node has no edges that have a prefix to the word
+        # Case 1: The node has no edges that have a prefix to the word
         # Solution: We create an edge from the current node to a new one
         # containing the word
-        elif word[0] not in self.nodes:
+        if word[0] not in self.nodes:
             self.nodes[word[0]] = RadixNode(prefix=word, is_leaf=True)
 
         else:
@@ -86,12 +86,12 @@ class RadixNode:
                 word
             )
 
-            # Case 3: The node prefix is equal to the matching
+            # Case 2: The node prefix is equal to the matching
             # Solution: We insert the remaining word on the next node
             if remaining_prefix == "":
                 self.nodes[matching_string[0]].insert(remaining_word)
 
-            # Case 4: The word is greater than or equal to the matching
+            # Case 3: The word is greater than or equal to the matching
             # Solution: Create a node in between both nodes, change
             # prefixes and add the new node for the remaining word
             else:
