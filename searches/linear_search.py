@@ -1,21 +1,29 @@
 """
-This is a pure Python implementation of the linear search algorithm.
+Pure Python implementations of iterative and recursive linear search.
 
-For doctests run following command:
-python3 -m doctest -v linear_search.py
+Linear search finds a target by comparing it with elements in a list.
+The list does not need to be sorted.
 
-For manual testing run:
-python3 linear_search.py
+To run doctests from the repository root:
+
+python3 -m doctest -v searches/linear_search.py
+
+To test the iterative implementation manually:
+
+python3 searches/linear_search.py
 """
 
 
 def linear_search(sequence: list, target: int) -> int:
-    """A pure Python implementation of a linear search algorithm
+    """
+    Search a list sequentially for a target value.
 
-    :param sequence: a collection with comparable items (sorting is not required for
-        linear search)
-    :param target: item value to search
-    :return: index of found item or -1 if item is not found
+    :param sequence: A list of comparable items; sorting is not required.
+    :param target: The value to search for.
+    :return: The first matching index, or -1 if the target is not found.
+
+    Worst-case time complexity: O(n).
+    Auxiliary space complexity: O(1).
 
     Examples:
     >>> linear_search([0, 5, 7, 10, 15], 0)
@@ -35,14 +43,22 @@ def linear_search(sequence: list, target: int) -> int:
 
 def rec_linear_search(sequence: list, low: int, high: int, target: int) -> int:
     """
-    A pure Python implementation of a recursive linear search algorithm
+    Search a list recursively by checking both ends of the search range.
 
-    :param sequence: a collection with comparable items (as sorted items not required
-        in Linear Search)
-    :param low: Lower bound of the array
-    :param high: Higher bound of the array
-    :param target: The element to be found
-    :return: Index of the key or -1 if key not found
+    :param sequence: A list of comparable items; sorting is not required.
+    :param low: The inclusive lower index of the search range.
+    :param high: The inclusive upper index of the search range.
+    :param target: The value to search for.
+    :return: A matching index, or -1 if the range is exhausted
+        with valid bounds.
+    :raises ValueError: If either index is outside the list boundaries,
+        including during recursive calls.
+
+    Unlike iterative linear search, this implementation does not
+    necessarily return the first matching index.
+
+    Worst-case time complexity: O(n).
+    Worst-case auxiliary space complexity: O(n) due to recursion.
 
     Examples:
     >>> rec_linear_search([0, 30, 500, 100, 700], 0, 4, 0)
