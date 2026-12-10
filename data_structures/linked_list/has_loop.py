@@ -37,11 +37,21 @@ class Node:
         >>> root_node.has_loop
         True
         """
-        try:
-            list(self)
-            return False
-        except ContainsLoopError:
-            return True
+
+        slow_pointer: Node | None = self
+        fast_pointer: Node | None = self
+
+        while (
+            slow_pointer is not None
+            and fast_pointer is not None
+            and fast_pointer.next_node is not None
+        ):
+            slow_pointer = slow_pointer.next_node if slow_pointer else None
+            fast_pointer = fast_pointer.next_node.next_node
+            if slow_pointer is fast_pointer:
+                return True
+
+        return False
 
 
 if __name__ == "__main__":
