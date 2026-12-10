@@ -1,10 +1,11 @@
 """
 Title : Calculating the Hubble Parameter
 
-Description : The Hubble parameter H is the Universe expansion rate
-in any time. In cosmology is customary to use the redshift redshift
-in place of time, becausethe redshift is directily mensure
-in the light of galaxies moving away from us.
+Description : The Hubble parameter H describes the expansion rate
+of the Universe at a given time.
+In cosmology, it is customary to use redshift instead of time
+because redshift is measured from the light emitted
+by galaxies moving away from us.
 
 So, the general relation that we obtain is
 
@@ -15,9 +16,9 @@ H = hubble_constant*(radiation_density*(redshift+1)**4
 where radiation_density, matter_density, dark_energy are the relativity
 (the percentage) energy densities that exist
 in the Universe today. Here, matter_density is the
-sum of the barion density and the
-dark matter. Curvature is the curvature parameter and can be written in term
-of the densities by the completeness
+sum of the baryon density and the
+dark matter. Curvature is the curvature parameter and can be expressed in terms
+of the densities using the closure condition.
 
 
 curvature = 1 - (matter_density + radiation_density + dark_energy)
@@ -37,7 +38,7 @@ def hubble_parameter(
     """
     Input Parameters
     ----------------
-    hubble_constant: Hubble constante is the expansion rate today usually
+    hubble_constant: Hubble constant is the expansion rate today usually
     given in km/(s*Mpc)
 
     radiation_density: relative radiation density today
@@ -50,7 +51,7 @@ def hubble_parameter(
 
     Returns
     -------
-    result : Hubble parameter in and the unit km/s/Mpc (the unit can be
+    result : Hubble parameter in the unit km/s/Mpc (the unit can be
     changed if you want, just need to change the unit of the Hubble constant)
 
     >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4,
