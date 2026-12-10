@@ -20,6 +20,10 @@ class LinearCongruentialGenerator:
 
         modulo is the largest number that can be generated (exclusive). The most
         efficient values are powers of 2. 2^32 is a common value.
+
+        >>> lcg = LinearCongruentialGenerator(5, 3, 16, 7)
+        >>> lcg.multiplier, lcg.increment, lcg.modulo, lcg.seed
+        (5, 3, 16, 7)
         """
         self.multiplier = multiplier
         self.increment = increment
@@ -31,6 +35,32 @@ class LinearCongruentialGenerator:
         The smallest number that can be generated is zero.
         The largest number that can be generated is modulo-1. modulo is set in the
         constructor.
+
+        With a fixed seed, the sequence is always the same:
+
+        >>> lcg = LinearCongruentialGenerator(5, 3, 16, 7)
+        >>> [lcg.next_number() for _ in range(4)]
+        [6, 1, 8, 11]
+
+        The sequence repeats after 16 numbers here:
+
+        >>> lcg = LinearCongruentialGenerator(5, 3, 16, 7)
+        >>> first = [lcg.next_number() for _ in range(16)]
+        >>> second = [lcg.next_number() for _ in range(16)]
+        >>> first == second
+        True
+
+        Every number is from 0 to modulo - 1:
+
+        >>> lcg = LinearCongruentialGenerator(5, 3, 16, 7)
+        >>> all(0 <= lcg.next_number() < 16 for _ in range(1000))
+        True
+
+        A common real setup (numbers from a known LCG):
+
+        >>> lcg = LinearCongruentialGenerator(1664525, 1013904223, 2 << 31, 0)
+        >>> [lcg.next_number() for _ in range(3)]
+        [1013904223, 1196435762, 3519870697]
         """
         self.seed = (self.multiplier * self.seed + self.increment) % self.modulo
         return self.seed
