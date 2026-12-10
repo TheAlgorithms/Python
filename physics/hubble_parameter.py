@@ -1,11 +1,13 @@
 """
 Title : Calculating the Hubble Parameter
 
+
 Description : The Hubble parameter H describes the expansion rate
 of the Universe at a given time.
 In cosmology, it is customary to use redshift instead of time
 because redshift is measured from the light emitted
 by galaxies moving away from us.
+
 
 So, the general relation that we obtain is
 
