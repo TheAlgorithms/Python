@@ -58,9 +58,14 @@ def num_digits_fast(n: int) -> int:
         ...
     TypeError: Input must be an integer
     """
+
+    from decimal import Decimal, getcontext
+
+    getcontext().prec = 50
+
     if not isinstance(n, int):
         raise TypeError("Input must be an integer")
-    return 1 if n == 0 else math.floor(math.log10(abs(n)) + 1)
+    return 1 if n == 0 else math.floor(abs(Decimal(n)).log10() + 1)
 
 
 def num_digits_faster(n: int) -> int:
