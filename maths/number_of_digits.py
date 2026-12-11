@@ -47,6 +47,8 @@ def num_digits_fast(n: int) -> int:
     4
     >>> num_digits_fast(10**15)
     16
+    >>> num_digits_fast(9999999999999999)
+    16
     >>> num_digits_fast(0)
     1
     >>> num_digits_fast(-1)
