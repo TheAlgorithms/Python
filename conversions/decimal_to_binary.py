@@ -15,6 +15,8 @@ def decimal_to_binary_iterative(num: int) -> str:
     >>> # negatives work too
     >>> decimal_to_binary_iterative(-2)
     '-0b10'
+    >>> decimal_to_binary_iterative(-(2**128 + 2)) == bin(-(2**128 + 2))
+    True
     >>> # other floats will error
     >>> decimal_to_binary_iterative(16.16) # doctest: +ELLIPSIS
     Traceback (most recent call last):
@@ -35,21 +37,17 @@ def decimal_to_binary_iterative(num: int) -> str:
     if num == 0:
         return "0b0"
 
-    negative = False
+    prefix = "-0b" if num < 0 else "0b"
+    num = abs(num)
 
-    if num < 0:
-        negative = True
-        num = -num
-
-    binary: list[int] = []
+    # Extract bits from least to most significant, then reverse them once.
+    binary: list[str] = []
     while num > 0:
-        binary.insert(0, num % 2)
+        binary.append("1" if num & 1 else "0")
         num >>= 1
 
-    if negative:
-        return "-0b" + "".join(str(e) for e in binary)
-
-    return "0b" + "".join(str(e) for e in binary)
+    binary.reverse()
+    return prefix + "".join(binary)
 
 
 def decimal_to_binary_recursive_helper(decimal: int) -> str:
