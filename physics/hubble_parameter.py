@@ -1,13 +1,10 @@
 """
 Title : Calculating the Hubble Parameter
 
-
-Description : The Hubble parameter H describes the expansion rate
-of the Universe at a given time.
-In cosmology, it is customary to use redshift instead of time
-because redshift is measured from the light emitted
-by galaxies moving away from us.
-
+Description : The Hubble parameter H is the Universe expansion rate
+at any given time. In cosmology, it is customary to use the redshift
+in place of time, because the redshift is directly measured
+in the light of galaxies moving away from us.
 
 So, the general relation that we obtain is
 
@@ -19,8 +16,8 @@ where radiation_density, matter_density, dark_energy are the relativity
 (the percentage) energy densities that exist
 in the Universe today. Here, matter_density is the
 sum of the baryon density and the
-dark matter. Curvature is the curvature parameter and can be expressed in terms
-of the densities using the closure condition.
+dark matter. Curvature is the curvature parameter and can be written in term
+of the densities by the completeness
 
 
 curvature = 1 - (matter_density + radiation_density + dark_energy)
