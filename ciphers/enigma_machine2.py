@@ -119,6 +119,8 @@ def _plugboard(pbstring: str) -> dict[str, str]:
     {'P': 'I', 'I': 'P', 'C': 'T', 'T': 'C', 'U': 'R', 'R': 'U', 'E': 'S', 'S': 'E'}
     >>> _plugboard('POLAND')
     {'P': 'O', 'O': 'P', 'L': 'A', 'A': 'L', 'N': 'D', 'D': 'N'}
+    >>> _plugboard('PO LA ND')
+    {'P': 'O', 'O': 'P', 'L': 'A', 'A': 'L', 'N': 'D', 'D': 'N'}
 
     In the code, ``pb`` stands for ``plugboard``
 
@@ -134,13 +136,12 @@ def _plugboard(pbstring: str) -> dict[str, str]:
     if not isinstance(pbstring, str):
         msg = f"Plugboard setting isn't type string ({type(pbstring)})"
         raise TypeError(msg)
+    pbstring = pbstring.replace(" ", "")
     if len(pbstring) % 2 != 0:
         msg = f"Odd number of symbols ({len(pbstring)})"
         raise Exception(msg)
     if pbstring == "":
         return {}
-
-    pbstring.replace(" ", "")
 
     # Checks if all characters are unique
     tmppbl = set()
