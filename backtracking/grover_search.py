@@ -14,19 +14,19 @@ import math
 
 
 def _apply_oracle(amplitudes: list[float], target: int) -> None:
- 
+
     amplitudes[target] = -amplitudes[target]
 
 
 def _apply_diffusion(amplitudes: list[float]) -> None:
-  
+
     mean = sum(amplitudes) / len(amplitudes)
     for i, amp in enumerate(amplitudes):
         amplitudes[i] = 2.0 * mean - amp
 
 
 def grover_probabilities(num_qubits: int, target: int) -> list[float]:
-  
+
     if num_qubits < 1:
         raise ValueError("num_qubits must be at least 1")
 
