@@ -1,3 +1,6 @@
+from decimal import Decimal, InvalidOperation
+
+
 def decimal_to_fraction(decimal: float | str) -> tuple[int, int]:
     """
     Return a decimal number in its simplest fraction form
@@ -32,15 +35,15 @@ def decimal_to_fraction(decimal: float | str) -> tuple[int, int]:
     (1, 2)
     """
     try:
-        decimal = float(decimal)
-    except ValueError:
+        decimal_value = Decimal(str(decimal))
+    except InvalidOperation:
         raise ValueError("Please enter a valid number")
-    fractional_part = decimal - int(decimal)
+    fractional_part = decimal_value - int(decimal_value)
     if fractional_part == 0:
-        return int(decimal), 1
+        return int(decimal_value), 1
     else:
-        number_of_frac_digits = len(str(decimal).split(".")[1])
-        numerator = int(decimal * (10**number_of_frac_digits))
+        number_of_frac_digits = len(str(decimal_value).split(".")[1])
+        numerator = int(decimal_value * (10**number_of_frac_digits))
         denominator = 10**number_of_frac_digits
         divisor, dividend = denominator, numerator
         while True:
