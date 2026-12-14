@@ -176,7 +176,7 @@ def largest_square_area_in_matrix_bottom_up_space_optimization(
                 largest_square_area = max(current_row[col], largest_square_area)
             else:
                 current_row[col] = 0
-        next_row = current_row
+        next_row = current_row.copy()
 
     return largest_square_area
 
