@@ -36,7 +36,13 @@ class Graph:
         3
         >>> g.show_min(2, 0)
         inf
+        >>> g = Graph(1)
+        >>> g.floyd_warshall()
+        >>> g.show_min(0, 0)
+        0
         """
+        for vertex in range(self.n):
+            self.dp[vertex][vertex] = min(self.dp[vertex][vertex], 0)
         for k in range(self.n):
             for i in range(self.n):
                 for j in range(self.n):
