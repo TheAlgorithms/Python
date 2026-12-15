@@ -37,7 +37,7 @@ References:
 from math import isqrt
 
 
-def get_period(n: int) -> tuple[int, list[int]]:
+def get_period(num: int) -> tuple[int, list[int]]:
     """
     Return the integer square root of a non-square integer n and the repeating
     block of the continued fraction of sqrt(n).
@@ -51,18 +51,18 @@ def get_period(n: int) -> tuple[int, list[int]]:
     """
     numerator = 0
     denominator = 1
-    iroot = isqrt(n)
+    iroot = isqrt(num)
     a = iroot
     block: list[int] = []
     while a != 2 * iroot:
         numerator = denominator * a - numerator
-        denominator = (n - numerator**2) // denominator
+        denominator = (num - numerator**2) // denominator
         a = (iroot + numerator) // denominator
         block.append(a)
     return iroot, block
 
 
-def minimal_x(n: int) -> int:
+def minimal_x(num: int) -> int:
     """
     Return the minimal x of x^2 - n*y^2 = 1 for a non-square integer n.
 
@@ -79,7 +79,7 @@ def minimal_x(n: int) -> int:
     >>> minimal_x(13)
     649
     """
-    iroot, block = get_period(n)
+    iroot, block = get_period(num)
     numerator_prev, numerator_curr = 1, iroot
 
     # With an odd period the solution sits at the end of the second period
