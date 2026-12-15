@@ -13,7 +13,7 @@ Started at <https://github.com/TheAlgorithms/Python/issues/1831>
 - Start using by installing `pip install qiskit`, refer the [docs](https://qiskit.org/documentation/install.html) for more info.
 - Tutorials & References
   - <https://github.com/Qiskit/qiskit-tutorials>
-  - <https://quantum-computing.ibm.com/docs/iql/first-circuit>
+  - <https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/hello-world>
   - <https://medium.com/qiskit/how-to-program-a-quantum-computer-982a9329ed02>
 
 ## Google Cirq
