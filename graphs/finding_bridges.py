@@ -10,7 +10,7 @@ https://www.geeksforgeeks.org/bridge-in-a-graph/
 """
 
 
-def __get_demo_graph(index):
+def __get_demo_graph(index: int) -> dict[int, list[int]]:
     return [
         {
             0: [1, 2],
@@ -70,33 +70,44 @@ def compute_bridges(graph: dict[int, list[int]]) -> list[tuple[int, int]]:
     []
     >>> compute_bridges({})
     []
+    >>> compute_bridges({10: [20], 20: [10]})
+    [(10, 20)]
+    >>> compute_bridges({-1: [5], 5: [-1]})
+    [(-1, 5)]
+    >>> compute_bridges({10: [20], 20: [10, 30], 30: [20], 100: [200], 200: [100]})
+    [(20, 30), (10, 20), (100, 200)]
     """
 
-    id_ = 0
-    n = len(graph)  # No of vertices in graph
-    low = [0] * n
-    visited = [False] * n
+    next_id = 0
+    disc: dict[int, int] = {}
+    low: dict[int, int] = {}
+    visited: set[int] = set()
 
-    def dfs(at, parent, bridges, id_) -> None:
-        visited[at] = True
-        low[at] = id_
-        id_ += 1
-        for to in graph[at]:
+    def dfs(
+        at: int,
+        parent: int | None,
+        bridges: list[tuple[int, int]],
+    ) -> None:
+        nonlocal next_id
+        visited.add(at)
+        disc[at] = low[at] = next_id
+        next_id += 1
+        for to in graph.get(at, []):
             if to == parent:
-                pass
-            elif not visited[to]:
-                dfs(to, at, bridges, id_)
+                continue
+            if to not in visited:
+                dfs(to, at, bridges)
                 low[at] = min(low[at], low[to])
-                if id_ <= low[to]:
+                if disc[at] < low[to]:
                     bridges.append((at, to) if at < to else (to, at))
             else:
                 # This edge is a back edge and cannot be a bridge
-                low[at] = min(low[at], low[to])
+                low[at] = min(low[at], disc[to])
 
     bridges: list[tuple[int, int]] = []
-    for i in range(n):
-        if not visited[i]:
-            dfs(i, -1, bridges, id_)
+    for vertex in graph:
+        if vertex not in visited:
+            dfs(vertex, None, bridges)
     return bridges
 
 
