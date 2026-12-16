@@ -70,21 +70,22 @@ def compute_bridges(graph: dict[int, list[int]]) -> list[tuple[int, int]]:
     []
     >>> compute_bridges({})
     []
+    >>> compute_bridges({1: [2], 2: [1, 3], 3: [2]})
+    [(2, 3), (1, 2)]
     """
 
     id_ = 0
-    n = len(graph)  # No of vertices in graph
-    low = [0] * n
-    visited = [False] * n
+    low: dict[int, int] = {}
+    visited: set[int] = set()
 
-    def dfs(at, parent, bridges, id_) -> None:
-        visited[at] = True
+    def dfs(at: int, parent: int | None, bridges: list[tuple[int, int]], id_: int) -> None:
+        visited.add(at)
         low[at] = id_
         id_ += 1
         for to in graph[at]:
             if to == parent:
                 pass
-            elif not visited[to]:
+            elif to not in visited:
                 dfs(to, at, bridges, id_)
                 low[at] = min(low[at], low[to])
                 if id_ <= low[to]:
@@ -94,9 +95,9 @@ def compute_bridges(graph: dict[int, list[int]]) -> list[tuple[int, int]]:
                 low[at] = min(low[at], low[to])
 
     bridges: list[tuple[int, int]] = []
-    for i in range(n):
-        if not visited[i]:
-            dfs(i, -1, bridges, id_)
+    for node in graph:
+        if node not in visited:
+            dfs(node, None, bridges, id_)
     return bridges
 
 
