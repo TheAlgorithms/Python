@@ -12,12 +12,12 @@ H = hubble_constant*(radiation_density*(redshift+1)**4
                      + matter_density*(redshift+1)**3
                      + curvature*(redshift+1)**2 + dark_energy)**(1/2)
 
-where radiation_density, matter_density, dark_energy are the relativity
-(the percentage) energy densities that exist
+where radiation_density, matter_density, and dark_energy are the relative
+(fractional) energy densities that exist
 in the Universe today. Here, matter_density is the
-sum of the barion density and the
-dark matter. Curvature is the curvature parameter and can be written in term
-of the densities by the completeness
+sum of the baryon density and the
+dark matter density. Curvature is the curvature parameter and can be written in terms
+of the densities by the completeness relation:
 
 
 curvature = 1 - (matter_density + radiation_density + dark_energy)
@@ -37,7 +37,7 @@ def hubble_parameter(
     """
     Input Parameters
     ----------------
-    hubble_constant: Hubble constante is the expansion rate today usually
+    hubble_constant: Hubble constant (the expansion rate today), usually
     given in km/(s*Mpc)
 
     radiation_density: relative radiation density today
@@ -50,8 +50,8 @@ def hubble_parameter(
 
     Returns
     -------
-    result : Hubble parameter in and the unit km/s/Mpc (the unit can be
-    changed if you want, just need to change the unit of the Hubble constant)
+    result : Hubble parameter in km/(s*Mpc) (the unit can be
+    changed by changing the unit of the Hubble constant)
 
     >>> hubble_parameter(hubble_constant=68.3, radiation_density=1e-4,
     ... matter_density=-0.3, dark_energy=0.7, redshift=1)
