@@ -8,7 +8,7 @@ class Graph:
             [math.inf for j in range(n)] for i in range(n)
         ]  # adjacency matrix for weight
         self.dp = [
-            [math.inf for j in range(n)] for i in range(n)
+            [0 if i == j else math.inf for j in range(n)] for i in range(n)
         ]  # dp[i][j] stores minimum distance from i to j
 
     def add_edge(self, u, v, w) -> None:
@@ -34,6 +34,8 @@ class Graph:
         >>> g.floyd_warshall()
         >>> g.show_min(0, 2)
         3
+        >>> g.show_min(0, 0)
+        0
         >>> g.show_min(2, 0)
         inf
         """
