@@ -161,6 +161,10 @@ def largest_square_area_in_matrix_bottom_up_space_optimization(
     2
     >>> largest_square_area_in_matrix_bottom_up_space_optimization(2, 2, [[0,0], [0,0]])
     0
+    >>> largest_square_area_in_matrix_bottom_up_space_optimization(
+    ...     3, 3, [[1, 1, 1], [1, 1, 1], [1, 1, 0]]
+    ... )
+    2
     """
     current_row = [0] * (cols + 1)
     next_row = [0] * (cols + 1)
@@ -176,7 +180,7 @@ def largest_square_area_in_matrix_bottom_up_space_optimization(
                 largest_square_area = max(current_row[col], largest_square_area)
             else:
                 current_row[col] = 0
-        next_row = current_row
+        next_row, current_row = current_row, [0] * (cols + 1)
 
     return largest_square_area
 
