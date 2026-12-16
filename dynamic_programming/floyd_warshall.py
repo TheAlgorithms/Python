@@ -37,6 +37,8 @@ class Graph:
         >>> g.show_min(2, 0)
         inf
         """
+        for i in range(self.n):
+            self.dp[i][i] = 0
         for k in range(self.n):
             for i in range(self.n):
                 for j in range(self.n):
