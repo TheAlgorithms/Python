@@ -30,6 +30,8 @@ def decimal_to_fraction(decimal: float | str) -> tuple[int, int]:
     (123, 1)
     >>> decimal_to_fraction("0.500")
     (1, 2)
+    >>> decimal_to_fraction(0.29)
+    (29, 100)
     """
     try:
         decimal = float(decimal)
@@ -40,8 +42,8 @@ def decimal_to_fraction(decimal: float | str) -> tuple[int, int]:
         return int(decimal), 1
     else:
         number_of_frac_digits = len(str(decimal).split(".")[1])
-        numerator = int(decimal * (10**number_of_frac_digits))
         denominator = 10**number_of_frac_digits
+        numerator = round(decimal * denominator)
         divisor, dividend = denominator, numerator
         while True:
             remainder = dividend % divisor
