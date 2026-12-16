@@ -85,7 +85,7 @@ def classify_char(char: str) -> CharType | None:
     """
     if len(char) != 1:
         return None
-    if char.isdigit():
+    if "0" <= char <= "9":
         return CharType.NUMERIC
     if char in "+-":
         return CharType.SIGN
