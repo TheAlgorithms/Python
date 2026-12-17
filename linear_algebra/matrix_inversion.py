@@ -1,4 +1,3 @@
-
 import numpy as np
 
 
@@ -63,14 +62,9 @@ def invert_matrix(matrix: list[list[float]]) -> list[list[float]]:
     try:
         np_matrix = np.array(matrix, dtype=float)
     except (ValueError, TypeError) as error:
-        raise ValueError(
-            "Matrix must contain consistent numeric rows"
-        ) from error
+        raise ValueError("Matrix must contain consistent numeric rows") from error
 
-    if (
-        np_matrix.ndim != 2
-        or np_matrix.shape[0] != np_matrix.shape[1]
-    ):
+    if np_matrix.ndim != 2 or np_matrix.shape[0] != np_matrix.shape[1]:
         raise ValueError("Matrix must be square")
 
     if not np.isfinite(np_matrix).all():
