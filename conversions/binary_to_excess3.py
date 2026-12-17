@@ -26,7 +26,7 @@ def binary_to_excess3(binary_str: str) -> str:
 
 
 if __name__ == "__main__":
-    from dostest import testmod
+    from doctest import testmod
 
     testmod()
     binary_input = input("Enter a 4-bit binary number: ")
