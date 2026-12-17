@@ -350,6 +350,7 @@ disable = [
   "MD033",
   "MD036",
   "MD041",
+  "MD076",
 ]
 exclude = [ "DIRECTORY.md", "docs/hacktober_2026_prep.md" ]
 flavor = "gfm"
