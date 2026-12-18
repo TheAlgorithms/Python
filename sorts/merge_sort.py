@@ -46,13 +46,16 @@ def merge_sort[T: Comparable](collection: list[T]) -> list[T]:
         :return: Merged result
         """
         result: list[T] = []
-        while left and right:
-            if right[0] < left[0]:
-                result.append(right.pop(0))
+        left_index = right_index = 0
+        while left_index < len(left) and right_index < len(right):
+            if right[right_index] < left[left_index]:
+                result.append(right[right_index])
+                right_index += 1
             else:
-                result.append(left.pop(0))
-        result.extend(left)
-        result.extend(right)
+                result.append(left[left_index])
+                left_index += 1
+        result.extend(left[left_index:])
+        result.extend(right[right_index:])
         return result
 
     if len(collection) <= 1:
