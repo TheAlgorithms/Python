@@ -52,6 +52,8 @@ def invert_modulo(a: int, n: int) -> int:
 
     """
     (b, _x) = extended_euclid(a, n)  # Implemented below
+    if n <= 1 or (a * b) % n != 1:
+        raise ValueError("a and n must be coprime, with n > 1")
     if b < 0:
         b = (b % n + n) % n
     return b
