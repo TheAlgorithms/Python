@@ -23,7 +23,8 @@ def least_common_multiple_slow(first_num: int, second_num: int) -> int:
     """
     if first_num == 0 or second_num == 0:
         return 0
-    max_num = first_num if first_num >= second_num else second_num
+    first_num, second_num = abs(first_num), abs(second_num)
+    max_num = max(first_num, second_num)
     common_mult = max_num
     while (common_mult % first_num > 0) or (common_mult % second_num > 0):
         common_mult += max_num
@@ -47,7 +48,7 @@ def least_common_multiple_fast(first_num: int, second_num: int) -> int:
     """
     if 0 in {first_num, second_num}:
         return 0
-    return first_num // greatest_common_divisor(first_num, second_num) * second_num
+    return abs(first_num // greatest_common_divisor(first_num, second_num) * second_num)
 
 
 def benchmark() -> None:
