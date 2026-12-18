@@ -44,9 +44,14 @@ def quick_sort[T: Comparable](collection: list[T]) -> list[T]:
         return collection
     pivot_index = randrange(len(collection))
     pivot = collection[pivot_index]
-    lesser = [item for item in collection if item < pivot]
-    equal = [item for item in collection if item == pivot]
-    greater = [item for item in collection if item > pivot]
+    lesser, equal, greater = [], [], []
+    for item in collection:
+        if item < pivot:
+            lesser.append(item)
+        elif pivot < item:
+            greater.append(item)
+        else:
+            equal.append(item)
     return [*quick_sort(lesser), *equal, *quick_sort(greater)]
 
 
