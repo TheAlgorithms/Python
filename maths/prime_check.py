@@ -51,7 +51,7 @@ def is_prime(number: int) -> bool:
         return False
 
     # All primes number are in format of 6k +/- 1
-    for i in range(5, int(math.sqrt(number) + 1), 6):
+    for i in range(5, math.isqrt(number) + 1, 6):
         if number % i == 0 or number % (i + 2) == 0:
             return False
     return True
