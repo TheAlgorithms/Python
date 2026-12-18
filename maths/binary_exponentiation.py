@@ -113,7 +113,7 @@ def binary_exp_mod_recursive(base: float, exponent: int, modulus: int) -> float:
         raise ValueError("Modulus must be a positive integer")
 
     if exponent == 0:
-        return 1
+        return 1 % modulus
 
     if exponent % 2 == 1:
         return (binary_exp_mod_recursive(base, exponent - 1, modulus) * base) % modulus
@@ -147,12 +147,12 @@ def binary_exp_mod_iterative(base: float, exponent: int, modulus: int) -> float:
     if modulus <= 0:
         raise ValueError("Modulus must be a positive integer")
 
-    res: int | float = 1
+    res: int | float = 1 % modulus
     while exponent > 0:
         if exponent & 1:
             res = ((res % modulus) * (base % modulus)) % modulus
 
-        base *= base
+        base = (base * base) % modulus
         exponent >>= 1
 
     return res
