@@ -64,7 +64,7 @@ class Graph:
             vertex = queue.get()
 
             # loop through all adjacent vertex and enqueue it if not yet visited
-            for adjacent_vertex in self.vertices[vertex]:
+            for adjacent_vertex in self.vertices.get(vertex, ()):
                 if adjacent_vertex not in visited:
                     queue.put(adjacent_vertex)
                     visited.add(adjacent_vertex)
