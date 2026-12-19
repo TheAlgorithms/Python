@@ -4,8 +4,14 @@ Elements that are not greater than or equal to the previous element are discarde
 Reference: https://medium.com/@kaweendra/the-ultimate-sorting-algorithm-6513d6968420
 """
 
+from typing import Any, Protocol
 
-def stalin_sort(sequence: list[int]) -> list[int]:
+
+class Comparable(Protocol):
+    def __ge__(self, other: Any, /) -> bool: ...
+
+
+def stalin_sort[T: Comparable](sequence: list[T]) -> list[T]:
     """
     Sorts a list using the Stalin sort algorithm.
 
@@ -38,6 +44,12 @@ def stalin_sort(sequence: list[int]) -> list[int]:
 
     >>> stalin_sort([7])
     [7]
+
+    >>> stalin_sort(["b", "a", "c", "c", "d"])
+    ['b', 'c', 'c', 'd']
+
+    >>> stalin_sort([1.5, 1.0, 2.25, 2.25, 1.9])
+    [1.5, 2.25, 2.25]
     """
     if not sequence:
         return []
