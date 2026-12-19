@@ -17,7 +17,13 @@ def search(
     heuristic: list[list[int]],
 ) -> tuple[list[list[int]], list[list[int]]]:
     """
-    Search for a path on a grid avoiding obstacles.
+    Return the path from init to goal and the incoming direction at each cell.
+
+    Moves between adjacent free cells (0) have the same non-negative cost.
+    For a shortest path, use a heuristic that never overestimates the
+    remaining cost and is zero at the goal. It need not be consistent.
+    See https://en.wikipedia.org/wiki/A*_search_algorithm
+
     >>> grid = [[0, 1, 0, 0, 0, 0],
     ...         [0, 1, 0, 0, 0, 0],
     ...         [0, 1, 0, 0, 0, 0],
@@ -41,10 +47,12 @@ def search(
     [[0, 0, 0, 0, 0, 0], [2, 0, 0, 0, 0, 0], [2, 0, 0, 0, 3, 3],
     [2, 0, 0, 0, 0, 2], [2, 3, 3, 3, 0, 2]]
     """
-    closed = [
-        [0 for col in range(len(grid[0]))] for row in range(len(grid))
-    ]  # the reference grid
-    closed[init[0]][init[1]] = 1
+    if cost < 0:
+        raise ValueError("A* requires a non-negative step cost")
+
+    # A cheaper path can reach a cell even after it has been expanded.
+    best_cost = [[float("inf")] * len(grid[0]) for _ in grid]
+    best_cost[init[0]][init[1]] = 0
     action = [
         [0 for col in range(len(grid[0]))] for row in range(len(grid))
     ]  # the action grid
@@ -69,9 +77,13 @@ def search(
         y = next_cell[3]
         g = next_cell[1]
 
+        if g > best_cost[x][y]:
+            continue  # A cheaper entry has superseded this one.
+
         if x == goal[0] and y == goal[1]:
             found = True
         else:
+            g2 = g + cost
             for i in range(len(DIRECTIONS)):  # to try out different valid actions
                 x2 = x + DIRECTIONS[i][0]
                 y2 = y + DIRECTIONS[i][1]
@@ -80,13 +92,12 @@ def search(
                     and x2 < len(grid)
                     and y2 >= 0
                     and y2 < len(grid[0])
-                    and closed[x2][y2] == 0
                     and grid[x2][y2] == 0
+                    and g2 < best_cost[x2][y2]
                 ):
-                    g2 = g + cost
                     f2 = g2 + heuristic[x2][y2]
                     cell.append([f2, g2, x2, y2])
-                    closed[x2][y2] = 1
+                    best_cost[x2][y2] = g2
                     action[x2][y2] = i
     invpath = []
     x = goal[0]
