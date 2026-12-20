@@ -18,7 +18,13 @@ def median(nums: list) -> int | float:
 
     Returns:
         Median.
+
+    Raises:
+        ValueError: If the list is empty.
     """
+    if not nums:
+        raise ValueError("List is empty")
+
     # The sorted function returns list[SupportsRichComparisonT@sorted]
     # which does not support `+`
     sorted_list: list[int] = sorted(nums)
