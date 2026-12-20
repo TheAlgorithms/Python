@@ -26,12 +26,16 @@ def is_germain_prime(number: int) -> bool:
     False
     >>> is_germain_prime(20)
     False
+    >>> is_germain_prime(True)
+    Traceback (most recent call last):
+        ...
+    TypeError: Input value must be a positive integer. Input value: True
     >>> is_germain_prime('abc')
     Traceback (most recent call last):
         ...
     TypeError: Input value must be a positive integer. Input value: abc
     """
-    if not isinstance(number, int) or number < 1:
+    if isinstance(number, bool) or not isinstance(number, int) or number < 1:
         msg = f"Input value must be a positive integer. Input value: {number}"
         raise TypeError(msg)
 
@@ -54,12 +58,16 @@ def is_safe_prime(number: int) -> bool:
     False
     >>> is_safe_prime(47)
     True
+    >>> is_safe_prime(False)
+    Traceback (most recent call last):
+        ...
+    TypeError: Input value must be a positive integer. Input value: False
     >>> is_safe_prime('abc')
     Traceback (most recent call last):
         ...
     TypeError: Input value must be a positive integer. Input value: abc
     """
-    if not isinstance(number, int) or number < 1:
+    if isinstance(number, bool) or not isinstance(number, int) or number < 1:
         msg = f"Input value must be a positive integer. Input value: {number}"
         raise TypeError(msg)
 
