@@ -36,8 +36,13 @@ def num_digits(n: int) -> int:
 
 def num_digits_fast(n: int) -> int:
     """
-    Find the number of digits in a number.
+    Find the number of digits in a number using a base-10 logarithm approach.
     abs() is used as logarithm for negative numbers is not defined.
+
+    Note: While slower than string conversion (num_digits_faster) for typical
+    integers and subject to floating-point precision limits on very large
+    powers of 10, this approach avoids Python 3.11+'s default 4,300-digit
+    integer-to-string conversion limit (ValueError).
 
     >>> num_digits_fast(12345)
     5
@@ -65,8 +70,12 @@ def num_digits_fast(n: int) -> int:
 
 def num_digits_faster(n: int) -> int:
     """
-    Find the number of digits in a number.
+    Find the number of digits in a number using string conversion.
     abs() is used for negative numbers.
+
+    Note: Fastest for standard-sized integers, though Python 3.11+ raises a
+    ValueError for integers exceeding 4,300 digits by default unless
+    sys.set_int_max_str_digits() is adjusted.
 
     >>> num_digits_faster(12345)
     5
