@@ -2,7 +2,12 @@ from bisect import bisect
 from itertools import accumulate
 
 
-def frac_knapsack(vl, wt, w, n):
+def frac_knapsack(
+    vl: list[int],
+    wt: list[int],
+    w: int,
+    n: int,  # noqa: ARG001
+) -> float:
     """
     >>> frac_knapsack([60, 100, 120], [10, 20, 30], 50, 3)
     240.0
@@ -32,17 +37,19 @@ def frac_knapsack(vl, wt, w, n):
     TypeError: unsupported operand type(s) for /: 'str' and 'int'
     """
 
-    r = sorted(zip(vl, wt), key=lambda x: x[0] / x[1], reverse=True)
-    vl, wt = [i[0] for i in r], [i[1] for i in r]
-    acc = list(accumulate(wt))
-    k = bisect(acc, w)
-    return (
-        0
-        if k == 0
-        else sum(vl[:k]) + (w - acc[k - 1]) * (vl[k]) / (wt[k])
-        if k != n
-        else sum(vl[:k])
-    )
+    if w <= 0:
+        return 0
+
+    items = sorted(zip(vl, wt), key=lambda item: item[0] / item[1], reverse=True)
+    cumulative_weights = list(accumulate((weight for _, weight in items), initial=0))
+    full_items = bisect(cumulative_weights, w) - 1
+    total = sum(value for value, _ in items[:full_items])
+    if full_items == len(items):
+        return total
+
+    value, weight = items[full_items]
+    remaining = w - cumulative_weights[full_items]
+    return total + remaining * value / weight
 
 
 if __name__ == "__main__":
