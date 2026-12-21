@@ -10,6 +10,13 @@ def zeller(date_input: str) -> str:
     >>> zeller('01-31-2010')
     'Your date 01-31-2010, is a Sunday!'
 
+    Test January/February with a year below 1000 after adjustment:
+
+    >>> zeller('01-01-1000')
+    'Your date 01-01-1000, is a Wednesday!'
+    >>> zeller('01-01-0100')
+    'Your date 01-01-0100, is a Friday!'
+
     Validate out of range month:
 
     >>> zeller('13-31-2010')
@@ -127,8 +134,7 @@ def zeller(date_input: str) -> str:
         y = y - 1
         m = m + 12
     # maths var
-    c: int = int(str(y)[:2])
-    k: int = int(str(y)[2:])
+    c, k = divmod(y, 100)
     t: int = int(2.6 * m - 5.39)
     u: int = int(c / 4)
     v: int = int(k / 4)
