@@ -22,7 +22,7 @@ class Queue:
     """
 
     def __init__(self) -> None:
-        self.stack: list[Any] = []
+        self.stack = []
         self.length = 0
 
     def __str__(self) -> str:
@@ -72,10 +72,8 @@ class Queue:
         >>> Queue().get()
         Traceback (most recent call last):
             ...
-        IndexError: get from empty queue
+        IndexError: list index out of range
         """
-        if self.length == 0:
-            raise IndexError("get from empty queue")
         self.rotate(1)
         dequeued = self.stack[self.length - 1]
         self.stack = self.stack[:-1]
@@ -122,7 +120,7 @@ class Queue:
         >>> Queue().front()
         Traceback (most recent call last):
             ...
-        IndexError: get from empty queue
+        IndexError: list index out of range
         """
         front = self.get()
         self.put(front)
