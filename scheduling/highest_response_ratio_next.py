@@ -7,11 +7,12 @@ https://en.wikipedia.org/wiki/Highest_response_ratio_next
 
 from statistics import mean
 
-import numpy as np
-
 
 def calculate_turn_around_time(
-    process_name: list, arrival_time: list, burst_time: list, no_of_process: int
+    process_name: list,  # noqa: ARG001
+    arrival_time: list,
+    burst_time: list,
+    no_of_process: int,
 ) -> list:
     """
     Calculate the turn around time of each processes
@@ -24,51 +25,21 @@ def calculate_turn_around_time(
     """
 
     current_time = 0
-    # Number of processes finished
-    finished_process_count = 0
-    # Displays the finished process.
-    # If it is 0, the performance is completed if it is 1, before the performance.
-    finished_process = [0] * no_of_process
-    # List to include calculation results
     turn_around_time = [0] * no_of_process
+    pending = sorted(range(no_of_process), key=arrival_time.__getitem__)
 
-    # Sort by arrival time.
-    burst_time = [burst_time[i] for i in np.argsort(arrival_time)]
-    process_name = [process_name[i] for i in np.argsort(arrival_time)]
-    arrival_time.sort()
-
-    while no_of_process > finished_process_count:
-        """
-        If the current time is less than the arrival time of
-        the process that arrives first among the processes that have not been performed,
-        change the current time.
-        """
-        i = 0
-        while finished_process[i] == 1:
-            i += 1
-        current_time = max(current_time, arrival_time[i])
-
-        response_ratio = 0
-        # Index showing the location of the process being performed
-        loc = 0
-        # Saves the current response ratio.
-        temp = 0
-        for i in range(no_of_process):
-            if finished_process[i] == 0 and arrival_time[i] <= current_time:
-                temp = (burst_time[i] + (current_time - arrival_time[i])) / burst_time[
-                    i
-                ]
-            if response_ratio < temp:
-                response_ratio = temp
-                loc = i
-
-        # Calculate the turn around time
-        turn_around_time[loc] = current_time + burst_time[loc] - arrival_time[loc]
-        current_time += burst_time[loc]
-        # Indicates that the process has been performed.
-        finished_process[loc] = 1
-        # Increase finished_process_count by 1
-        finished_process_count += 1
+    while pending:
+        current_time = max(current_time, arrival_time[pending[0]])
+        ready = (i for i in pending if arrival_time[i] <= current_time)
+        selected = max(
+            ready,
+            key=lambda i: (
+                (current_time - arrival_time[i] + burst_time[i]) / burst_time[i]
+            ),
+        )
+        current_time += burst_time[selected]
+        turn_around_time[selected] = current_time - arrival_time[selected]
+        pending.remove(selected)
 
     return turn_around_time
 
