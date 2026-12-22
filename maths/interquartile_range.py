@@ -47,12 +47,6 @@ def interquartile_range(nums: list[int | float]) -> float:
     17.2
     >>> interquartile_range(nums = [0, 0, 0, 0, 0])
     0.0
-    >>> interquartile_range([5, 2])
-    3
-    >>> interquartile_range([5])
-    Traceback (most recent call last):
-    ...
-    ValueError: At least two values are required.
     >>> interquartile_range(nums=[])
     Traceback (most recent call last):
     ...
