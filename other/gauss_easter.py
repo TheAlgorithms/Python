@@ -27,7 +27,7 @@ def gauss_easter(year: int) -> datetime:
     non_leap_year = year % 7
     leap_day_inhibits = math.floor(year / 100)
     lunar_orbit_correction = math.floor((13 + 8 * leap_day_inhibits) / 25)
-    leap_day_reinstall_number = leap_day_inhibits / 4
+    leap_day_reinstall_number = leap_day_inhibits // 4
     secular_moon_shift = (
         15 - lunar_orbit_correction + leap_day_inhibits - leap_day_reinstall_number
     ) % 30
@@ -47,11 +47,11 @@ def gauss_easter(year: int) -> datetime:
     match days_to_add:
         case 29 if days_from_phm_to_sunday == 6:
             return datetime(year, 4, 19, tzinfo=UTC)
-        case 28 if days_from_phm_to_sunday == 6:
+        case 28 if days_from_phm_to_sunday == 6 and metonic_cycle > 10:
             return datetime(year, 4, 18, tzinfo=UTC)
         case _:
             return datetime(year, 3, 22, tzinfo=UTC) + timedelta(
-                days=int(days_to_add + days_from_phm_to_sunday)
+                days=days_to_add + days_from_phm_to_sunday
             )
 
 
