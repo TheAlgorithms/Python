@@ -34,6 +34,8 @@ def find_median(nums: list[int | float]) -> float:
 def interquartile_range(nums: list[int | float]) -> float:
     """
     Return the interquartile range for a list of numeric values.
+    The middle value is excluded for odd lengths, so each half needs
+    at least one value.
     :param nums: The list of numeric values.
     :return: interquartile range
 
@@ -52,6 +54,8 @@ def interquartile_range(nums: list[int | float]) -> float:
     """
     if not nums:
         raise ValueError("The list is empty. Provide a non-empty list.")
+    if len(nums) == 1:
+        raise ValueError("At least two values are required.")
     nums.sort()
     length = len(nums)
     div, mod = divmod(length, 2)
