@@ -1,5 +1,6 @@
 import heapq
 from collections.abc import Hashable
+from itertools import count
 
 Node = Hashable
 edge = tuple[Node, Node, float]
@@ -53,10 +54,12 @@ def _dijkstra(
     inf = float("inf")
     dist: dict[Node, float] = dict.fromkeys(nodes, inf)
     dist[start] = 0.0
-    heap: list[tuple[float, Node]] = [(0.0, start)]
+    # Nodes only need to be hashable, so break distance ties by insertion order.
+    order = count()
+    heap: list[tuple[float, int, Node]] = [(0.0, next(order), start)]
 
     while heap:
-        d_u, u = heapq.heappop(heap)
+        d_u, _, u = heapq.heappop(heap)
         if d_u > dist[u]:
             continue
         for v, w in graph.get(u, []):
@@ -68,7 +71,7 @@ def _dijkstra(
             new_dist = d_u + w_prime
             if new_dist < dist[v]:
                 dist[v] = new_dist
-                heapq.heappush(heap, (new_dist, v))
+                heapq.heappush(heap, (new_dist, next(order), v))
     return dist
 
 
