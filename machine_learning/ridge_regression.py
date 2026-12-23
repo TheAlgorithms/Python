@@ -16,6 +16,8 @@ class RidgeRegression:
         self.lambda_ = lambda_
         self.iterations = iterations
         self.theta: np.ndarray | None = None
+        self.feature_mean_: np.ndarray | None = None
+        self.feature_std_: np.ndarray | None = None
 
     def feature_scaling(
         self, features: np.ndarray
@@ -47,6 +49,28 @@ class RidgeRegression:
         scaled_features = (features - mean) / std
         return scaled_features, mean, std
 
+    def _scale_with_training_stats(
+        self, features: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Scale features with the mean/std learned during fit.
+
+        Re-scaling each new batch with its own mean/std would make a
+        prediction depend on the other rows in the batch, and a single
+        sample would always scale to zeros.
+        """
+        if (
+            self.theta is None
+            or self.feature_mean_ is None
+            or self.feature_std_ is None
+        ):
+            raise ValueError("Model is not trained yet. Call the `fit` method first.")
+        if features.ndim != 2 or features.shape[1] != self.feature_mean_.shape[0]:
+            raise ValueError(
+                "Features must be a 2D array with "
+                f"{self.feature_mean_.shape[0]} columns."
+            )
+        return (features - self.feature_mean_) / self.feature_std_, self.theta
+
     def fit(self, features: np.ndarray, target: np.ndarray) -> None:
         """
         Fit the Ridge Regression model to the training data.
@@ -62,8 +86,11 @@ class RidgeRegression:
         >>> rr.theta is not None
         True
         """
-        # Normalize features
-        features_scaled, _mean, _std = self.feature_scaling(features)
+        # Normalize features and keep the training statistics so that
+        # predict()/compute_cost() scale new data the same way.
+        features_scaled, self.feature_mean_, self.feature_std_ = (
+            self.feature_scaling(features)
+        )
         m, n = features_scaled.shape
         self.theta = np.zeros(n)  # Initialize weights to zeros
 
@@ -90,13 +117,16 @@ class RidgeRegression:
         >>> predictions = rr.predict(features)
         >>> predictions.shape == target.shape
         True
+        >>> # A single row must give the same value as in a batch.
+        >>> np.allclose(rr.predict(features[:1])[0], predictions[0])
+        True
+        >>> RidgeRegression().predict(features)
+        Traceback (most recent call last):
+        ...
+        ValueError: Model is not trained yet. Call the `fit` method first.
         """
-        if self.theta is None:
-            raise ValueError("Model is not trained yet. Call the `fit` method first.")
-
-        # Scale features using training data
-        features_scaled, _mean, _std = self.feature_scaling(features)
-        return features_scaled.dot(self.theta)
+        features_scaled, theta = self._scale_with_training_stats(features)
+        return features_scaled.dot(theta)
 
     def compute_cost(self, features: np.ndarray, target: np.ndarray) -> float:
         """
@@ -115,16 +145,12 @@ class RidgeRegression:
         >>> isinstance(cost, float)
         True
         """
-        if self.theta is None:
-            raise ValueError("Model is not trained yet. Call the `fit` method first.")
-
-        # Scale features using training data
-        features_scaled, _mean, _std = self.feature_scaling(features)
+        features_scaled, theta = self._scale_with_training_stats(features)
         m = len(target)
-        predictions = features_scaled.dot(self.theta)
+        predictions = features_scaled.dot(theta)
         cost = (1 / (2 * m)) * np.sum((predictions - target) ** 2) + (
             self.lambda_ / (2 * m)
-        ) * np.sum(self.theta**2)
+        ) * np.sum(theta**2)
         return cost
 
     def mean_absolute_error(self, y_true: np.ndarray, y_pred: np.ndarray) -> float:
