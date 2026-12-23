@@ -35,34 +35,56 @@ def is_palindrome(head: ListNode | None) -> bool:
         >>> is_palindrome(ListNode(1, ListNode(2, ListNode(2, ListNode(1)))))
         True
     """
+
     if not head:
         return True
-    # split the list to two parts
+
+    # Find the midpoint
     fast: ListNode | None = head.next_node
-    slow: ListNode | None = head
-    while fast and fast.next_node:
+    slow = head
+
+    while fast and fast.next_node and slow.next_node:
         fast = fast.next_node.next_node
-        slow = slow.next_node if slow else None
-    if slow:
-        # slow will always be defined,
-        # adding this check to resolve mypy static check
-        second = slow.next_node
-        slow.next_node = None  # Don't forget here! But forget still works!
-    # reverse the second part
+        slow = slow.next_node
+
+    # Split the linked list
+    second = slow.next_node
+    slow.next_node = None
+
+    # Reverse the second half
     node: ListNode | None = None
     while second:
         nxt = second.next_node
         second.next_node = node
         node = second
         second = nxt
-    # compare two parts
-    # second part has the same or one less node
+
+    # Preserve the reversed half for restoration
+    reversed_head = node
+
+    # Compare both halves
+    result = True
     while node and head:
         if node.val != head.val:
-            return False
+            result = False
+            break
         node = node.next_node
         head = head.next_node
-    return True
+
+    # Restore the second half
+    node = reversed_head
+    restored: ListNode | None = None
+
+    while node:
+        nxt = node.next_node
+        node.next_node = restored
+        restored = node
+        node = nxt
+
+    # Reconnect both halves
+    slow.next_node = restored
+
+    return result
 
 
 def is_palindrome_stack(head: ListNode | None) -> bool:
