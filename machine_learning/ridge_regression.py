@@ -88,8 +88,8 @@ class RidgeRegression:
         """
         # Normalize features and keep the training statistics so that
         # predict()/compute_cost() scale new data the same way.
-        features_scaled, self.feature_mean_, self.feature_std_ = (
-            self.feature_scaling(features)
+        features_scaled, self.feature_mean_, self.feature_std_ = self.feature_scaling(
+            features
         )
         m, n = features_scaled.shape
         self.theta = np.zeros(n)  # Initialize weights to zeros
