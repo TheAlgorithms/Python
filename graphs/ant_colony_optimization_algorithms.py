@@ -68,7 +68,7 @@ def main(
     """
     # Initialize the pheromone matrix
     cities_num = len(cities)
-    pheromone = [[1.0] * cities_num] * cities_num
+    pheromone = [[1.0] * cities_num for _ in range(cities_num)]
 
     best_path: list[int] = []
     best_distance = float("inf")
