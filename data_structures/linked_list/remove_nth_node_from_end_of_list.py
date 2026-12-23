@@ -102,7 +102,6 @@ class LinkedList:
 
         if position_from_end > size or position_from_end <= 0:
             raise IndexError("Index out of bounds error.")
-            return None
 
         first: Node | None = self.head
         for _i in range(position_from_end):
