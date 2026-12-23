@@ -65,10 +65,11 @@ class RidgeRegression:
         ):
             raise ValueError("Model is not trained yet. Call the `fit` method first.")
         if features.ndim != 2 or features.shape[1] != self.feature_mean_.shape[0]:
-            raise ValueError(
+            msg = (
                 "Features must be a 2D array with "
                 f"{self.feature_mean_.shape[0]} columns."
             )
+            raise ValueError(msg)
         return (features - self.feature_mean_) / self.feature_std_, self.theta
 
     def fit(self, features: np.ndarray, target: np.ndarray) -> None:
