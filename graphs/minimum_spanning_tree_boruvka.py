@@ -38,12 +38,13 @@ class Graph:
         Converts the weights to be distinct
 
         """
-        edges = self.get_edges()
-        for edge in edges:
-            head, tail, weight = edge
-            edges.remove((tail, head, weight))
-        for i in range(len(edges)):
-            edges[i] = list(edges[i])
+        unique_edges = []
+        seen = set()
+        for head, tail, weight in self.get_edges():
+            if (tail, head, weight) not in seen:
+                seen.add((head, tail, weight))
+                unique_edges.append([head, tail, weight])
+        edges = unique_edges
 
         edges.sort(key=lambda e: e[2])
         for i in range(len(edges) - 1):
@@ -171,10 +172,12 @@ class Graph:
             for vertex in graph.get_vertices():
                 cheap_edge[vertex] = -1
 
-            edges = graph.get_edges()
-            for edge in edges:
-                head, tail, weight = edge
-                edges.remove((tail, head, weight))
+            edges = []
+            seen = set()
+            for head, tail, weight in graph.get_edges():
+                if (tail, head, weight) not in seen:
+                    seen.add((head, tail, weight))
+                    edges.append((head, tail, weight))
             for edge in edges:
                 head, tail, weight = edge
                 set1 = union_find.find(head)
