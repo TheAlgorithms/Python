@@ -214,6 +214,12 @@ def binary_search(sorted_collection: list[int], item: int) -> int:
     2
     >>> binary_search([0, 5, 7, 10, 10, 10], 10)
     3
+    >>> binary_search([], 1)
+    -1
+    >>> binary_search([0, 5, 7, 10, 15], -1)
+    -1
+    >>> binary_search([0, 5, 7, 10, 15], 100)
+    -1
     """
     if any(a > b for a, b in pairwise(sorted_collection)):
         raise ValueError("sorted_collection must be sorted in ascending order")
@@ -428,7 +434,7 @@ def exponential_search(sorted_collection: list[int], item: int) -> int:
     last_result = binary_search_by_recursion(
         sorted_collection=sorted_collection, item=item, left=left, right=right
     )
-    if last_result is None:
+    if last_result == -1:
         return -1
     return last_result
 
