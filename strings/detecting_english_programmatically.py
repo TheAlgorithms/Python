@@ -17,9 +17,19 @@ ENGLISH_WORDS = load_dictionary()
 
 
 def get_english_count(message: str) -> float:
+    """
+    >>> get_english_count("Hello World")
+    1.0
+    >>> get_english_count("123")
+    0.0
+    >>> get_english_count("")
+    0.0
+    """
     message = message.upper()
     message = remove_non_letters(message)
     possible_words = message.split()
+    if not possible_words:
+        return 0.0
     matches = len([word for word in possible_words if word in ENGLISH_WORDS])
     return float(matches) / len(possible_words)
 
@@ -48,7 +58,13 @@ def is_english(
     True
     >>> is_english('llold HorWd')
     False
+    >>> is_english("123")
+    False
+    >>> is_english("")
+    False
     """
+    if not message:
+        return False
     words_match = get_english_count(message) * 100 >= word_percentage
     num_letters = len(remove_non_letters(message))
     message_letters_percentage = (float(num_letters) / len(message)) * 100
