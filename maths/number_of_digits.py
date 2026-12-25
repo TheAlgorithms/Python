@@ -38,6 +38,8 @@ def num_digits_fast(n: int) -> int:
     """
     Find the number of digits in a number.
     abs() is used as logarithm for negative numbers is not defined.
+    math.log10() returns a rounded float, so it is only used to find the nearest
+    power of 10. An exact integer comparison then gives the number of digits.
 
     >>> num_digits_fast(12345)
     5
@@ -47,6 +49,14 @@ def num_digits_fast(n: int) -> int:
     4
     >>> num_digits_fast(10**15)
     16
+    >>> num_digits_fast(10**15 - 1)
+    15
+    >>> num_digits_fast(1 - 10**16)
+    16
+    >>> all(num_digits_fast(10**i - 1) == i for i in range(1, 100))
+    True
+    >>> all(num_digits_fast(10**i) == i + 1 for i in range(100))
+    True
     >>> num_digits_fast(0)
     1
     >>> num_digits_fast(-1)
@@ -60,7 +70,11 @@ def num_digits_fast(n: int) -> int:
     """
     if not isinstance(n, int):
         raise TypeError("Input must be an integer")
-    return 1 if n == 0 else math.floor(math.log10(abs(n)) + 1)
+    if n == 0:
+        return 1
+    n = abs(n)
+    nearest_power = round(math.log10(n))
+    return nearest_power + (n >= 10**nearest_power)
 
 
 def num_digits_faster(n: int) -> int:
