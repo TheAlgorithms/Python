@@ -13,6 +13,8 @@ https://en.wikipedia.org/wiki/Perfect_number
 https://oeis.org/A000396
 """
 
+from math import isqrt
+
 
 def perfect(number: int) -> bool:
     """
@@ -21,11 +23,10 @@ def perfect(number: int) -> bool:
     A perfect number is a positive integer that is equal to the sum of its proper
     divisors (positive divisors excluding the number itself).
 
-    The algorithm finds all divisors up to number//2 (since no proper divisor
-    can be greater than half the number) and sums them for comparison.
+    Divisors come in pairs (d, n // d), so only values up to sqrt(n) are tested.
 
-    Time Complexity: O(sqrt(n)) with optimized divisor finding
-    Space Complexity: O(1)
+    Time Complexity: O(sqrt(n))
+    Space Complexity: O(number of divisors)
 
     Args:
         number: The positive integer to be checked.
@@ -127,36 +128,15 @@ def perfect(number: int) -> bool:
     if not isinstance(number, int):
         raise ValueError("number must be an integer")
 
-    if number <= 0:
+    if number <= 1:
         return False
 
-    # Special case: 1 has no proper divisors
-    if number == 1:
-        return False
-
-    # Find sum of all proper divisors
-    # We only need to check up to number//2 since no proper divisor
-    # can be greater than half the number
-    divisor_sum = sum(i for i in range(1, number // 2 + 1) if number % i == 0)
-
-    return divisor_sum == number
+    return sum(get_divisors(number)) == number
 
 
 def perfect_optimized(number: int) -> bool:
     """
-    Optimized version of perfect number checker using mathematical properties.
-
-    This version uses the fact that divisors come in pairs (d, n/d) to reduce
-    the search space to sqrt(n).
-
-    Time Complexity: O(sqrt(n))
-    Space Complexity: O(1)
-
-    Args:
-        number: The positive integer to be checked.
-
-    Returns:
-        True if the number is a perfect number, False otherwise.
+    Same as perfect(). Kept so that existing callers do not break.
 
     Examples:
         >>> perfect_optimized(6)
@@ -174,25 +154,7 @@ def perfect_optimized(number: int) -> bool:
         >>> perfect_optimized(-1)
         False
     """
-    if not isinstance(number, int):
-        raise ValueError("number must be an integer")
-
-    if number <= 1:
-        return False
-
-    divisor_sum = 1  # 1 is always a proper divisor for n > 1
-
-    # Check divisors up to sqrt(number)
-    i = 2
-    while i * i <= number:
-        if number % i == 0:
-            divisor_sum += i
-            # Add the paired divisor if it's different from i
-            if i != number // i:
-                divisor_sum += number // i
-        i += 1
-
-    return divisor_sum == number
+    return perfect(number)
 
 
 def find_perfect_numbers(limit: int) -> list[int]:
@@ -248,10 +210,16 @@ def get_divisors(number: int) -> list[int]:
     if not isinstance(number, int) or number <= 0:
         raise ValueError("number must be a positive integer")
 
-    if number == 1:
-        return []
+    small: list[int] = []
+    large: list[int] = []
+    for i in range(1, isqrt(number) + 1):
+        if number % i == 0:
+            small.append(i)
+            if i != number // i:
+                large.append(number // i)
 
-    return [i for i in range(1, number // 2 + 1) if number % i == 0]
+    # The last divisor in ascending order is the number itself, so drop it
+    return (small + large[::-1])[:-1]
 
 
 if __name__ == "__main__":
