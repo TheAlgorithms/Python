@@ -101,6 +101,9 @@ def johnson(graph: adjacency) -> dict[Node, dict[Node, float]]:
     ... }
     >>> round(johnson(g)[0][3], 2)
     2.0
+    >>> mixed = {"start": [(1, 3), ("a", 3)], 1: [("end", 1)], "a": [("end", 2)]}
+    >>> johnson(mixed)["start"]["end"]
+    4.0
     """
     nodes, edges = _collect_nodes_and_edges(graph)
     potentials = _bellman_ford(nodes, edges)
