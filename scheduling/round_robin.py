@@ -20,6 +20,12 @@ def calculate_waiting_times(burst_times: list[int]) -> list[int]:
     [5, 8, 9, 6]
     >>> calculate_waiting_times([12, 2, 10])
     [12, 2, 12]
+    >>> calculate_waiting_times([])
+    []
+    >>> calculate_waiting_times([5])
+    [0]
+    >>> calculate_waiting_times([3, 2, 1])
+    [3, 2, 4]
     """
     quantum = 2
     rem_burst_times = list(burst_times)
