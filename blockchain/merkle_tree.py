@@ -74,7 +74,7 @@ def merkle_root(leaves: list[str]) -> str:
     return build_merkle_tree(leaves)[-1][0]
 
 
-def verify_proof(leaf: str, proof: list[str], root: str) -> bool:
+def verify_proof(leaf: str, proof: list[str], root: str, index: int = 0) -> bool:
     """
     Verify inclusion of a leaf using a Merkle proof.
 
@@ -82,6 +82,7 @@ def verify_proof(leaf: str, proof: list[str], root: str) -> bool:
         leaf: Original data string.
         proof: List of sibling hashes up the path.
         root: Expected Merkle root hash.
+        index: Position of the leaf in the original list of leaves.
 
     Returns:
         True if proof is valid, else False.
@@ -93,11 +94,15 @@ def verify_proof(leaf: str, proof: list[str], root: str) -> bool:
     >>> proof = [sha256("b"), sha256(sha256("c") + sha256("d"))]
     >>> verify_proof(leaf, proof, root)
     True
+    >>> proof = [sha256("d"), sha256(sha256("a") + sha256("b"))]
+    >>> verify_proof("c", proof, root, index=2)
+    True
     """
     computed_hash = sha256(leaf)
     for sibling in proof:
-        combined = sha256(computed_hash + sibling)
-        computed_hash = combined
+        pair = sibling + computed_hash if index % 2 else computed_hash + sibling
+        computed_hash = sha256(pair)
+        index //= 2
     return computed_hash == root
 
 
