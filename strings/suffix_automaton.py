@@ -20,6 +20,7 @@ class State:
     length: int = 0
     link: int = -1
     next: dict[str, int] = field(default_factory=dict)
+    is_clone: bool = False
 
 
 class SuffixAutomaton:
@@ -81,6 +82,7 @@ class SuffixAutomaton:
                     State(
                         length=self.states[prev_state].length + 1,
                         link=self.states[next_state].link,
+                        is_clone=True,
                     )
                 )
                 self.states[clone].next = dict(self.states[next_state].next)
@@ -157,11 +159,11 @@ class SuffixAutomaton:
             reverse=True,
         )
 
-        # Mark initial end positions of prefix states
-        temp_last = 0
-        for char in self.string:
-            temp_last = self.states[temp_last].next[char]
-            occurrences[temp_last] = 1
+        # Every state created for a new prefix, including by extend(), is one
+        # end position. Clones and the initial state are not.
+        for state_index, state in enumerate(self.states[1:], start=1):
+            if not state.is_clone:
+                occurrences[state_index] = 1
 
         # Push endpos sizes up the suffix link tree
         for state_index in order:
