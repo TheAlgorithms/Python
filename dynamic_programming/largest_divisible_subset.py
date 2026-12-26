@@ -10,7 +10,11 @@ def largest_divisible_subset(items: list[int]) -> list[int]:
     >>> largest_divisible_subset([1, 2, 3])
     [2, 1]
     >>> largest_divisible_subset([-1, -2, -3])
-    [-3]
+    [-2, -1]
+    >>> largest_divisible_subset([-2, -4])
+    [-4, -2]
+    >>> largest_divisible_subset([0, -4, 2, -8])
+    [0, -8, -4, 2]
     >>> largest_divisible_subset([1, 2, 4, 8])
     [8, 4, 2, 1]
     >>> largest_divisible_subset((1, 2, 4, 8))
@@ -24,9 +28,9 @@ def largest_divisible_subset(items: list[int]) -> list[int]:
     >>> largest_divisible_subset([])
     []
     """
-    # Sort the array in ascending order as the sequence does not matter we only have to
-    # pick up a subset.
-    items = sorted(items)
+    # A nonzero divisor cannot have a larger magnitude than its nonzero
+    # multiple. Zeros can extend any chain, so process them last.
+    items = sorted(items, key=lambda x: (x == 0, abs(x)))
 
     number_of_items = len(items)
 
@@ -37,8 +41,8 @@ def largest_divisible_subset(items: list[int]) -> list[int]:
     # Iterate through the array
     for i, item in enumerate(items):
         for prev_index in range(i):
-            if ((items[prev_index] != 0 and item % items[prev_index]) == 0) and (
-                (1 + memo[prev_index]) > memo[i]
+            if (item == 0 or item % items[prev_index] == 0) and (
+                1 + memo[prev_index] > memo[i]
             ):
                 memo[i] = 1 + memo[prev_index]
                 hash_array[i] = prev_index
