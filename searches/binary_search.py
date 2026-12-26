@@ -220,6 +220,10 @@ def binary_search(sorted_collection: list[int], item: int) -> int:
     -1
     >>> binary_search([0, 5, 7, 10, 15], 100)
     -1
+    >>> binary_search([1, 5, 3], 3)
+    Traceback (most recent call last):
+        ...
+    ValueError: sorted_collection must be sorted in ascending order
     """
     if any(a > b for a, b in pairwise(sorted_collection)):
         raise ValueError("sorted_collection must be sorted in ascending order")
@@ -231,10 +235,9 @@ def binary_search(sorted_collection: list[int], item: int) -> int:
         midpoint = left + (right - left) // 2
         current_item = sorted_collection[midpoint]
         if current_item == item:
-            result = (
-                midpoint  # Found the item, but continue to find leftmost occurrence
-            )
-            right = midpoint - 1  # Look for more occurrences on the left
+            # Keep searching left to find the leftmost occurrence
+            result = midpoint
+            right = midpoint - 1
         elif item < current_item:
             right = midpoint - 1
         else:
@@ -379,7 +382,6 @@ def binary_search_by_recursion(
     if list(sorted_collection) != sorted(sorted_collection):
         raise ValueError("sorted_collection must be sorted in ascending order")
 
-    # Helper function for the binary search
     def _binary_search_recursive(left_idx: int, right_idx: int) -> int:
         if right_idx < left_idx:
             return -1
@@ -423,6 +425,16 @@ def exponential_search(sorted_collection: list[int], item: int) -> int:
     1
     >>> exponential_search([0, 5, 7, 10, 15], 6)
     -1
+    >>> exponential_search([], 1)
+    -1
+    >>> exponential_search([0, 5, 7, 10, 15], -1)
+    -1
+    >>> exponential_search([0, 5, 7, 10, 15], 100)
+    -1
+    >>> exponential_search([1, 5, 3], 3)
+    Traceback (most recent call last):
+        ...
+    ValueError: sorted_collection must be sorted in ascending order
     """
     if list(sorted_collection) != sorted(sorted_collection):
         raise ValueError("sorted_collection must be sorted in ascending order")

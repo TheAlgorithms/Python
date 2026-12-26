@@ -20,6 +20,18 @@ def factorial(number: int) -> int:
     Traceback (most recent call last):
         ...
     ValueError: factorial() only accepts integral values
+    >>> factorial(5.0)
+    Traceback (most recent call last):
+        ...
+    ValueError: factorial() only accepts integral values
+    >>> factorial(True)
+    Traceback (most recent call last):
+        ...
+    ValueError: factorial() only accepts integral values
+    >>> factorial("5")
+    Traceback (most recent call last):
+        ...
+    ValueError: factorial() only accepts integral values
     >>> factorial(-1)
     Traceback (most recent call last):
         ...
@@ -49,6 +61,18 @@ def factorial_recursive(number: int) -> int:
     >>> factorial_recursive(5)
     120
     >>> factorial_recursive(0.1)
+    Traceback (most recent call last):
+        ...
+    ValueError: factorial_recursive() only accepts integral values
+    >>> factorial_recursive(5.0)
+    Traceback (most recent call last):
+        ...
+    ValueError: factorial_recursive() only accepts integral values
+    >>> factorial_recursive(True)
+    Traceback (most recent call last):
+        ...
+    ValueError: factorial_recursive() only accepts integral values
+    >>> factorial_recursive("5")
     Traceback (most recent call last):
         ...
     ValueError: factorial_recursive() only accepts integral values
