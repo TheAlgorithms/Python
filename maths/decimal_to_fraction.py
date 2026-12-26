@@ -1,4 +1,3 @@
-
 from fractions import Fraction
 
 
@@ -40,7 +39,7 @@ def decimal_to_fraction(decimal: float | str) -> tuple[int, int]:
     """
     try:
         fraction = Fraction(str(decimal))
-    except (ValueError, ZeroDivisionError):
+    except ValueError, ZeroDivisionError:
         raise ValueError("Please enter a valid number") from None
 
     return fraction.numerator, fraction.denominator
