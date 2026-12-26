@@ -23,17 +23,20 @@ def expand_search(
     if not queue:
         return None
 
-    current = queue.popleft()
-    for neighbor in graph[current]:
-        if neighbor in parents:
-            continue
+    # Expand every node at the current distance before the other side takes its turn.
+    # Otherwise the searches can meet on a longer path first.
+    for _ in range(len(queue)):
+        current = queue.popleft()
+        for neighbor in graph[current]:
+            if neighbor in parents:
+                continue
 
-        parents[neighbor] = current
-        queue.append(neighbor)
+            parents[neighbor] = current
+            queue.append(neighbor)
 
-        # Check if this creates an intersection
-        if neighbor in opposite_direction_parents:
-            return neighbor
+            # Check if this creates an intersection
+            if neighbor in opposite_direction_parents:
+                return neighbor
 
     return None
 
@@ -88,6 +91,20 @@ def bidirectional_search(
         ... }
         >>> bidirectional_search(graph=disconnected_graph, start=0, goal=3) is None
         True
+
+        The longer way round is listed first here, but the shortest path is returned:
+
+        >>> cycle = {
+        ...     0: [1, 4],
+        ...     1: [0, 2],
+        ...     2: [1, 3],
+        ...     3: [2, 6],
+        ...     4: [0, 5],
+        ...     5: [4, 6],
+        ...     6: [3, 5],
+        ... }
+        >>> bidirectional_search(graph=cycle, start=0, goal=6)
+        [0, 4, 5, 6]
     """
     if start == goal:
         return [start]
