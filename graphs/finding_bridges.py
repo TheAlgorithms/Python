@@ -81,10 +81,13 @@ def compute_bridges(graph: dict[int, list[int]]) -> list[tuple[int, int]]:
         visited[at] = True
         low[at] = id_
         id_ += 1
+        skipped_parent_edge = False
         for to in graph[at]:
-            if to == parent:
-                pass
-            elif not visited[to]:
+            # Skip only the tree edge. Other edges to the parent are back edges.
+            if to == parent and not skipped_parent_edge:
+                skipped_parent_edge = True
+                continue
+            if not visited[to]:
                 dfs(to, at, bridges, id_)
                 low[at] = min(low[at], low[to])
                 if id_ <= low[to]:
