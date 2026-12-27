@@ -20,6 +20,8 @@ def find_minimum_partitions(string: str) -> int:
     >>> find_minimum_partitions("ababbbabbababa")
     3
     """
+    if not string:
+        return 0
     length = len(string)
     cut = [0] * length
     is_palindromic = [[False for i in range(length)] for j in range(length)]
