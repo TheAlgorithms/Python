@@ -59,12 +59,15 @@ def create_state_space_tree(
     [[1]]
     """
 
-    if sum(path) > max_sum or (remaining_nums_sum + sum(path)) < max_sum:
+    path_sum = sum(path)
+    if path_sum > max_sum or path_sum + remaining_nums_sum < max_sum:
         return
-    if sum(path) == max_sum:
+    if path_sum == max_sum:
+        # Adding a later zero can still produce another valid subset.
         result.append(path)
-        return
     for index in range(num_index, len(nums)):
+        if path_sum + nums[index] > max_sum:
+            continue
         create_state_space_tree(
             nums,
             max_sum,
