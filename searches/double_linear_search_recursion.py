@@ -13,7 +13,7 @@ class Person:
 
 
 def search[T: Comparable](
-    list_data: list[T], key: T, left: int = 0, right: int = 0
+    list_data: list[T], key: T, left: int = 0, right: int | None = None
 ) -> int:
     """
     Iterate through the array to find the index of key using recursion.
@@ -38,7 +38,8 @@ def search[T: Comparable](
     >>> search([Person("Al"), Person("Bob"), Person("Carl")], "Bob")
     -1
     """
-    right = right or len(list_data) - 1
+    if right is None:
+        right = len(list_data) - 1
     if left > right:
         return -1
     elif list_data[left] == key:
