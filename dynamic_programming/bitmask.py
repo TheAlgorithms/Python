@@ -16,17 +16,18 @@ class AssignmentUsingBitmask:
     def __init__(self, task_performed, total) -> None:
         self.total_tasks = total  # total no of tasks (N)
 
+        self._reset(len(task_performed))
+
+    def _reset(self, people: int) -> None:
         # DP table will have a dimension of (2^M)*N
         # initially all values are set to -1
-        self.dp = [
-            [-1 for i in range(total + 1)] for j in range(2 ** len(task_performed))
-        ]
+        self.dp = [[-1] * (self.total_tasks + 1) for _ in range(1 << people)]
 
         self.task = defaultdict(list)  # stores the list of persons for each task
 
         # final_mask is used to check if all persons are included by setting all bits
         # to 1
-        self.final_mask = (1 << len(task_performed)) - 1
+        self.final_mask = (1 << people) - 1
 
     def count_ways_until(self, mask, task_no):
         # if mask == self.finalmask all persons are distributed tasks, return 1
@@ -62,6 +63,9 @@ class AssignmentUsingBitmask:
         return self.dp[mask][task_no]
 
     def count_no_of_ways(self, task_performed):
+        if self.task or self.final_mask != (1 << len(task_performed)) - 1:
+            self._reset(len(task_performed))
+
         # Store the list of persons for each task
         for i in range(len(task_performed)):
             for j in task_performed[i]:
