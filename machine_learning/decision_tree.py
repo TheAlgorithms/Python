@@ -96,20 +96,18 @@ class DecisionTree:
             return
 
         best_split = 0
-        min_error = self.mean_squared_error(x, np.mean(y)) * 2
+        min_error = self.mean_squared_error(y, np.mean(y))
 
-        """
-        loop over all possible splits for the decision tree. find the best split.
-        if no split exists that is less than 2 * error for the entire array
-        then the data set is not split and the average for the entire array is used as
-        the predictor
-        """
+        # Find the split that minimizes weighted prediction error.
         for i in range(len(x)):
             if len(x[:i]) < self.min_leaf_size or len(x[i:]) < self.min_leaf_size:
                 continue
-            error_left = self.mean_squared_error(x[:i], np.mean(y[:i]))
-            error_right = self.mean_squared_error(x[i:], np.mean(y[i:]))
-            error = error_left + error_right
+
+            error_left = self.mean_squared_error(y[:i], np.mean(y[:i]))
+            error_right = self.mean_squared_error(y[i:], np.mean(y[i:]))
+
+            error = (i * error_left + (len(y) - i) * error_right) / len(y)
+
             if error < min_error:
                 best_split = i
                 min_error = error
