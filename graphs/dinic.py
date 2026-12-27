@@ -36,6 +36,8 @@ class Dinic:
 
     # Here we calculate the flow that reaches the sink
     def max_flow(self, source, sink):
+        if source == sink:
+            raise ValueError("Source and sink must be distinct")
         flow, self.q[0] = 0, source
         for l in range(31):  # l = 30 maybe faster for random data  # noqa: E741
             while True:
