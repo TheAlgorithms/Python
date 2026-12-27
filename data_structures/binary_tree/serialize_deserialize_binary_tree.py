@@ -116,12 +116,12 @@ def deserialize(data: str) -> TreeNode | None:
     if not data:
         raise ValueError("Data cannot be empty.")
 
-    # Split the serialized string by a comma to get node values
+    # Reverse once so each pop reads the next preorder token without shifting the rest.
     nodes = data.split(",")
+    nodes.reverse()
 
     def build_tree() -> TreeNode | None:
-        # Get the next value from the list
-        value = nodes.pop(0)
+        value = nodes.pop()
 
         if value == "null":
             return None
