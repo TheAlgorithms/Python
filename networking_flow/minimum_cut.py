@@ -66,6 +66,11 @@ def mincut(graph: list[list[int]], source: int, sink: int) -> list[tuple[int, in
 
     >>> mincut([[0, 7], [0, 0]], source=0, sink=1)
     [(0, 1)]
+
+    When two edges in a row are saturated, cutting one of them is enough:
+
+    >>> mincut([[0, 5, 0], [0, 0, 5], [0, 0, 0]], source=0, sink=2)
+    [(0, 1)]
     """
     residual = [row[:] for row in graph]  # work on a copy; keep the input intact
     parent = [-1] * (len(residual))
@@ -86,9 +91,15 @@ def mincut(graph: list[list[int]], source: int, sink: int) -> list[tuple[int, in
             residual[v][u] += path_flow
             v = parent[v]
 
+    # The sink is unreachable now: search once more, with a fresh ``parent`` list, to
+    # find the vertices that are still on the source side of the cut.
+    parent = [-1] * len(residual)
+    bfs(residual, source, sink, parent)
+    reachable = [v == source or parent[v] != -1 for v in range(len(residual))]
+
     for i in range(len(graph)):
         for j in range(len(graph[0])):
-            if graph[i][j] > 0 and residual[i][j] == 0:
+            if graph[i][j] > 0 and reachable[i] and not reachable[j]:
                 res.append((i, j))
 
     return res
