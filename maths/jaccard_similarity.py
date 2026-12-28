@@ -79,15 +79,7 @@ def jaccard_similarity(
         case list() | tuple() if isinstance(set_b, (list, tuple)):
             # Jaccard similarity is defined on sets, so duplicate elements
             # must not affect the result (or break symmetry).
-            unique_a = set(set_a)
-            unique_b = set(set_b)
-            intersection_length = len(unique_a.intersection(unique_b))
-            union_length = (
-                len(unique_a) + len(unique_b)
-                if alternative_union
-                else len(unique_a.union(unique_b))
-            )
-            return intersection_length / union_length
+            return jaccard_similarity(set(set_a), set(set_b), alternative_union)
     raise ValueError(
         "Set a and b must either both be sets or be either a list or a tuple."
     )
