@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+from collections import Counter
 
 
 class Letter:
@@ -27,13 +28,10 @@ def parse_file(file_path: str) -> list[Letter]:
     Read the file and build a dict of all letters and their
     frequencies, then convert the dict into a list of Letters.
     """
-    chars: dict[str, int] = {}
+    chars: Counter[str] = Counter()
     with open(file_path) as f:
-        while True:
-            c = f.read(1)
-            if not c:
-                break
-            chars[c] = chars[c] + 1 if c in chars else 1
+        while chunk := f.read(64 * 1024):
+            chars.update(chunk)
     return sorted((Letter(c, f) for c, f in chars.items()), key=lambda x: x.freq)
 
 
