@@ -10,7 +10,7 @@ Started at <https://github.com/TheAlgorithms/Python/issues/1831>
 
 ## IBM Qiskit
 
-- Start using by installing `pip install qiskit`, refer the [docs](https://qiskit.org/documentation/install.html) for more info.
+- Start using by installing `pip install qiskit`, refer to the [docs](https://qiskit.org/documentation/install.html) for more info.
 - Tutorials & References
   - <https://github.com/Qiskit/qiskit-tutorials>
   - <https://quantum-computing.ibm.com/docs/iql/first-circuit>
@@ -18,8 +18,8 @@ Started at <https://github.com/TheAlgorithms/Python/issues/1831>
 
 ## Google Cirq
 
-- Start using by installing `python -m pip install cirq`, refer the [docs](https://quantumai.google/cirq/start/install) for more info.
-- Tutorials & references
+- Start using by installing `python -m pip install cirq`, refer to the [docs](https://quantumai.google/cirq/start/install) for more info.
+- Tutorials & References
   - <https://github.com/quantumlib/cirq>
   - <https://quantumai.google/cirq/experiments>
   - <https://tanishabassan.medium.com/quantum-programming-with-google-cirq-3209805279bc>
