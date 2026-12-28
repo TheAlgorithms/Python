@@ -8,7 +8,7 @@ Problem: Given root of a binary tree, return the:
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import deque
 from dataclasses import dataclass
 
 
@@ -125,35 +125,20 @@ def binary_tree_top_side_view(root: TreeNode) -> list[int]:
     >>> binary_tree_top_side_view(None)
     []
     """
-
-    def breadth_first_search(root: TreeNode, top_view: list[int]) -> None:
-        """
-        A breadth first search traversal with defaultdict ds to append
-        the values of tree from top view
-        """
-        queue = [(root, 0)]
-        lookup = defaultdict(list)
-
-        while queue:
-            first = queue.pop(0)
-            node, hd = first
-
-            lookup[hd].append(node.val)
-
-            if node.left:
-                queue.append((node.left, hd - 1))
-            if node.right:
-                queue.append((node.right, hd + 1))
-
-        for pair in sorted(lookup.items(), key=lambda each: each[0]):
-            top_view.append(pair[1][0])
-
-    top_view: list = []
     if not root:
-        return top_view
+        return []
 
-    breadth_first_search(root, top_view)
-    return top_view
+    queue = deque([(root, 0)])
+    columns: dict[int, int] = {}
+    while queue:
+        node, distance = queue.popleft()
+        columns.setdefault(distance, node.val)
+        if node.left:
+            queue.append((node.left, distance - 1))
+        if node.right:
+            queue.append((node.right, distance + 1))
+
+    return [columns[key] for key in sorted(columns)]
 
 
 def binary_tree_bottom_side_view(root: TreeNode) -> list[int]:
@@ -173,35 +158,20 @@ def binary_tree_bottom_side_view(root: TreeNode) -> list[int]:
     >>> binary_tree_bottom_side_view(None)
     []
     """
-    from collections import defaultdict
-
-    def breadth_first_search(root: TreeNode, bottom_view: list[int]) -> None:
-        """
-        A breadth first search traversal with defaultdict ds to append
-        the values of tree from bottom view
-        """
-        queue = [(root, 0)]
-        lookup = defaultdict(list)
-
-        while queue:
-            first = queue.pop(0)
-            node, hd = first
-            lookup[hd].append(node.val)
-
-            if node.left:
-                queue.append((node.left, hd - 1))
-            if node.right:
-                queue.append((node.right, hd + 1))
-
-        for pair in sorted(lookup.items(), key=lambda each: each[0]):
-            bottom_view.append(pair[1][-1])
-
-    bottom_view: list = []
     if not root:
-        return bottom_view
+        return []
 
-    breadth_first_search(root, bottom_view)
-    return bottom_view
+    queue = deque([(root, 0)])
+    columns: dict[int, int] = {}
+    while queue:
+        node, distance = queue.popleft()
+        columns[distance] = node.val
+        if node.left:
+            queue.append((node.left, distance - 1))
+        if node.right:
+            queue.append((node.right, distance + 1))
+
+    return [columns[key] for key in sorted(columns)]
 
 
 if __name__ == "__main__":
