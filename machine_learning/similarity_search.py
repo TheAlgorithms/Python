@@ -31,7 +31,9 @@ def euclidean(input_a: np.ndarray, input_b: np.ndarray) -> float:
     >>> euclidean(np.array([0, 0, 0]), np.array([0, 0, 1]))
     1.0
     """
-    return math.sqrt(sum(pow(a - b, 2) for a, b in zip(input_a, input_b)))
+    # Use Python numbers so integer subtraction and squaring cannot wrap around.
+    pairs = zip(input_a.tolist(), input_b.tolist())
+    return math.sqrt(sum(pow(a - b, 2) for a, b in pairs))
 
 
 def similarity_search(
