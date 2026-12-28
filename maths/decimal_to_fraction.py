@@ -52,5 +52,4 @@ if __name__ == "__main__":
     print(f"{decimal_to_fraction('45.0') = }")
     print(f"{decimal_to_fraction(1.5) = }")
     print(f"{decimal_to_fraction('6.25') = }")
-    print(f"{decimal_to_fraction('78td') = }")
     print(f"{decimal_to_fraction('0.29') = }")
