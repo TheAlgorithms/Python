@@ -16,7 +16,7 @@ def binary_count_trailing_zeros(a: int) -> int:
     >>> binary_count_trailing_zeros(4294967296)
     32
     >>> binary_count_trailing_zeros(0)
-    Traceback (most recent call last):
+    Traceback (most recent call last):              
         ...
     ValueError: Trailing zeros for 0 are undefined
     >>> binary_count_trailing_zeros(-10)
