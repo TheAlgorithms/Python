@@ -4,6 +4,8 @@ from a given source node to a target node in an unweighted graph.
 
 from __future__ import annotations
 
+from collections import deque
+
 graph = {
     "A": ["B", "C", "E"],
     "B": ["A", "D", "E"],
@@ -36,10 +38,10 @@ class Graph:
         """
         visited = {self.source_vertex}
         self.parent[self.source_vertex] = None
-        queue = [self.source_vertex]  # first in first out queue
+        queue = deque([self.source_vertex])
 
         while queue:
-            vertex = queue.pop(0)
+            vertex = queue.popleft()
             for adjacent_vertex in self.graph[vertex]:
                 if adjacent_vertex not in visited:
                     visited.add(adjacent_vertex)
