@@ -17,6 +17,8 @@ The Sharpe Ratio is used for:
 
 from __future__ import annotations
 
+from statistics import mean
+
 
 def sharpe_ratio(returns: list[float], risk_free_rate: float = 0.0) -> float:
     """
@@ -59,8 +61,8 @@ def sharpe_ratio(returns: list[float], risk_free_rate: float = 0.0) -> float:
     if len(returns) < 2:
         raise ValueError("returns list must contain at least 2 values")
 
-    # Calculate mean return
-    mean_return = sum(returns) / len(returns)
+    # Rounding the sum before dividing can give identical returns nonzero volatility.
+    mean_return = mean(returns)
 
     # Calculate excess return
     excess_return = mean_return - risk_free_rate
