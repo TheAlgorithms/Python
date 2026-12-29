@@ -28,12 +28,15 @@ def _linear_interpolated_quantile(
     """
     position = (len(sorted_values) - 1) * quantile
     lower_index = int(position)
-    fraction = position - lower_index
+    lower = sorted_values[lower_index]
     if lower_index == len(sorted_values) - 1:
-        return sorted_values[-1]
-    return sorted_values[lower_index] * (1 - fraction) + (
-        sorted_values[lower_index + 1] * fraction
-    )
+        return lower
+    upper = sorted_values[lower_index + 1]
+    # Rounding below a tied return can exclude every observation from the tail.
+    if lower == upper:
+        return lower
+    fraction = position - lower_index
+    return lower * (1 - fraction) + upper * fraction
 
 
 def expected_shortfall(
