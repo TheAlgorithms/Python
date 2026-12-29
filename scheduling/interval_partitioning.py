@@ -37,7 +37,9 @@ def interval_partitioning(intervals: list[tuple[int, int]]) -> list[int]:
     """
     assignments = [0] * len(intervals)
     rooms: list[tuple[int, int]] = []
-    for index in sorted(range(len(intervals)), key=lambda i: intervals[i][0]):
+    for index in sorted(
+        range(len(intervals)), key=lambda position: intervals[position][0]
+    ):
         start, end = intervals[index]
         if start >= end:
             raise ValueError("Each interval must start before it ends")
