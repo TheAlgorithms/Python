@@ -116,8 +116,28 @@ class EdmondsBlossomAlgorithm:
                         if base[current] == base[y]:  # Avoid self-loops
                             continue
 
-                        if parent[y] == EdmondsBlossomAlgorithm.UNMATCHED:
-                            # Case 1: y is unmatched;
+                        if in_queue[y]:
+                            # Case 1: both ends are at an even distance from the
+                            # root, so the edge closes a blossom
+                            EdmondsBlossomAlgorithm.contract_blossom(
+                                BlossomData(
+                                    BlossomAuxData(
+                                        queue,
+                                        parent,
+                                        base,
+                                        in_blossom,
+                                        match,
+                                        in_queue,
+                                    ),
+                                    current,
+                                    y,
+                                    EdmondsBlossomAlgorithm.find_base(
+                                        base, parent, match, current, y
+                                    ),
+                                )
+                            )
+                        elif parent[y] == EdmondsBlossomAlgorithm.UNMATCHED:
+                            # Case 2: y is unmatched;
                             # we've found an augmenting path
                             if match[y] == EdmondsBlossomAlgorithm.UNMATCHED:
                                 parent[y] = current  # Update the parent
@@ -128,36 +148,12 @@ class EdmondsBlossomAlgorithm:
                                 )
                                 break
 
-                            # Case 2: y is matched;
+                            # Case 3: y is matched;
                             # add y's match to the queue
                             z = match[y]
                             parent[y] = current
-                            parent[z] = y
-                            if not in_queue[z]:  # If z is not already in the queue
-                                queue.append(z)
-                                in_queue[z] = True
-                        else:
-                            # Case 3: Both current and y have a parent;
-                            # check for a cycle/blossom
-                            base_u = EdmondsBlossomAlgorithm.find_base(
-                                base, parent, current, y
-                            )
-                            if base_u != EdmondsBlossomAlgorithm.UNMATCHED:
-                                EdmondsBlossomAlgorithm.contract_blossom(
-                                    BlossomData(
-                                        BlossomAuxData(
-                                            queue,
-                                            parent,
-                                            base,
-                                            in_blossom,
-                                            match,
-                                            in_queue,
-                                        ),
-                                        current,
-                                        y,
-                                        base_u,
-                                    )
-                                )
+                            queue.append(z)
+                            in_queue[z] = True
 
         # Create result list of matched pairs
         matching_result: list[list[int]] = []
@@ -190,7 +186,11 @@ class EdmondsBlossomAlgorithm:
 
     @staticmethod
     def find_base(
-        base: list[int], parent: list[int], vertex_u: int, vertex_v: int
+        base: list[int],
+        parent: list[int],
+        match: list[int],
+        vertex_u: int,
+        vertex_v: int,
     ) -> int:
         """
         Finds the base of the blossom.
@@ -198,6 +198,7 @@ class EdmondsBlossomAlgorithm:
         Args:
             base: The base array for each vertex.
             parent: The parent array from BFS.
+            match: The current match list.
             vertex_u: One endpoint of the blossom.
             vertex_v: The other endpoint of the blossom.
 
@@ -212,9 +213,10 @@ class EdmondsBlossomAlgorithm:
             current_vertex_u = base[current_vertex_u]
             # Mark this base as visited
             visited[current_vertex_u] = True
-            if parent[current_vertex_u] == EdmondsBlossomAlgorithm.UNMATCHED:
+            # Only the root of the search tree is unmatched
+            if match[current_vertex_u] == EdmondsBlossomAlgorithm.UNMATCHED:
                 break
-            current_vertex_u = parent[current_vertex_u]
+            current_vertex_u = parent[match[current_vertex_u]]
 
         # Find the common ancestor of vertex_v
         current_vertex_v = vertex_v
@@ -223,7 +225,7 @@ class EdmondsBlossomAlgorithm:
             # Check if we've already visited this base
             if visited[current_vertex_v]:
                 return current_vertex_v
-            current_vertex_v = parent[current_vertex_v]
+            current_vertex_v = parent[match[current_vertex_v]]
 
     @staticmethod
     def contract_blossom(blossom_data: BlossomData) -> None:
@@ -233,35 +235,63 @@ class EdmondsBlossomAlgorithm:
         Args:
             blossom_data: The data related to the blossom to be contracted.
         """
-        # Mark vertices in the blossom
-        for x in range(
+        aux_data = blossom_data.aux_data
+        aux_data.in_blossom[:] = [False] * len(aux_data.in_blossom)
+        # Mark vertices in the blossom, starting from both ends of the edge
+        EdmondsBlossomAlgorithm.mark_path(
+            aux_data,
             blossom_data.vertex_u,
-            blossom_data.aux_data.base[blossom_data.vertex_u]
-            != blossom_data.lowest_common_ancestor,
-        ):
-            base_x = blossom_data.aux_data.base[x]
-            match_base_x = blossom_data.aux_data.base[blossom_data.aux_data.match[x]]
-            # Mark the base as in a blossom
-            blossom_data.aux_data.in_blossom[base_x] = True
-            blossom_data.aux_data.in_blossom[match_base_x] = True
-
-        for x in range(
             blossom_data.vertex_v,
-            blossom_data.aux_data.base[blossom_data.vertex_v]
-            != blossom_data.lowest_common_ancestor,
-        ):
-            base_x = blossom_data.aux_data.base[x]
-            match_base_x = blossom_data.aux_data.base[blossom_data.aux_data.match[x]]
-            # Mark the base as in a blossom
-            blossom_data.aux_data.in_blossom[base_x] = True
-            blossom_data.aux_data.in_blossom[match_base_x] = True
+            blossom_data.lowest_common_ancestor,
+        )
+        EdmondsBlossomAlgorithm.mark_path(
+            aux_data,
+            blossom_data.vertex_v,
+            blossom_data.vertex_u,
+            blossom_data.lowest_common_ancestor,
+        )
 
         # Update the base for all marked vertices
-        for i in range(len(blossom_data.aux_data.base)):
-            if blossom_data.aux_data.in_blossom[blossom_data.aux_data.base[i]]:
+        for i in range(len(aux_data.base)):
+            if aux_data.in_blossom[aux_data.base[i]]:
                 # Contract to the lowest common ancestor
-                blossom_data.aux_data.base[i] = blossom_data.lowest_common_ancestor
-                if not blossom_data.aux_data.in_queue[i]:
+                aux_data.base[i] = blossom_data.lowest_common_ancestor
+                if not aux_data.in_queue[i]:
                     # Add to queue if not already present
-                    blossom_data.aux_data.queue.append(i)
-                    blossom_data.aux_data.in_queue[i] = True
+                    aux_data.queue.append(i)
+                    aux_data.in_queue[i] = True
+
+    @staticmethod
+    def mark_path(
+        aux_data: BlossomAuxData, vertex: int, child: int, lowest_common_ancestor: int
+    ) -> None:
+        """
+        Marks the blossom vertices between a vertex and the base of the blossom, and
+        sets their parents so that an augmenting path can also go around the blossom
+        the other way.
+
+        Args:
+            aux_data: The auxiliary data of the search.
+            vertex: The vertex to start from.
+            child: The vertex from which it is reached around the blossom.
+            lowest_common_ancestor: The base of the blossom.
+
+        The search from 0 reached 1 and its match 2, and the edge 2 - 0 closes a
+        blossom:
+
+        >>> aux_data = BlossomAuxData(
+        ...     deque(), [-1, 0, -1], [0, 1, 2], [False] * 3, [-1, 2, 1], [True] * 3
+        ... )
+        >>> EdmondsBlossomAlgorithm.mark_path(aux_data, 2, 0, 0)
+        >>> aux_data.in_blossom
+        [False, True, True]
+        >>> aux_data.parent
+        [-1, 0, 0]
+        """
+        while aux_data.base[vertex] != lowest_common_ancestor:
+            matched = aux_data.match[vertex]
+            aux_data.in_blossom[aux_data.base[vertex]] = True
+            aux_data.in_blossom[aux_data.base[matched]] = True
+            aux_data.parent[vertex] = child
+            child = matched
+            vertex = aux_data.parent[matched]
