@@ -78,16 +78,15 @@ def match_pattern(input_string: str, pattern: str) -> bool:
     # now using bottom-up approach to find for all remaining lengths
     for i in range(1, len_string):
         for j in range(1, len_pattern):
-            if input_string[i - 1] == pattern[j - 1] or pattern[j - 1] == ".":
-                dp[i][j] = dp[i - 1][j - 1]
-
-            elif pattern[j - 1] == "*":
+            if pattern[j - 1] == "*":
                 if dp[i][j - 2] == 1:
                     dp[i][j] = 1
                 elif pattern[j - 2] in (input_string[i - 1], "."):
                     dp[i][j] = dp[i - 1][j]
                 else:
                     dp[i][j] = 0
+            elif input_string[i - 1] == pattern[j - 1] or pattern[j - 1] == ".":
+                dp[i][j] = dp[i - 1][j - 1]
             else:
                 dp[i][j] = 0
 
