@@ -14,11 +14,20 @@ Jaccard similarity is widely used with MinHashing.
 """
 
 
+def _unique_items(items: list[str] | tuple[str, ...]) -> list[str]:
+    """Return unique elements from a sequence while preserving order."""
+    unique: list[str] = []
+    for item in items:
+        if item not in unique:
+            unique.append(item)
+    return unique
+
+
 def jaccard_similarity(
-    set_a: set[str] | list[str] | tuple[str],
-    set_b: set[str] | list[str] | tuple[str],
-    alternative_union=False,
-):
+    set_a: set[str] | list[str] | tuple[str, ...],
+    set_b: set[str] | list[str] | tuple[str, ...],
+    alternative_union: bool = False,
+) -> float:
     """
     Finds the jaccard similarity between two sets.
     Essentially, its intersection over union.
@@ -57,6 +66,18 @@ def jaccard_similarity(
     >>> set_b = ['a', 'b', 'c', 'd']
     >>> jaccard_similarity(set_a, set_b, True)
     0.2
+    >>> jaccard_similarity(['a', 'a'], ['a', 'b'])
+    0.5
+    >>> jaccard_similarity(['a', 'b'], ['a', 'a'])
+    0.5
+    >>> jaccard_similarity(['a', 'a'], ['a', 'a'])
+    1.0
+    >>> jaccard_similarity(['a', 'a'], ['a', 'a'], True)
+    0.5
+    >>> round(jaccard_similarity(['a', 'a'], ('a', 'b'), True), 6)
+    0.333333
+    >>> round(jaccard_similarity(('a', 'b'), ['a', 'a'], True), 6)
+    0.333333
     >>> set_a = {'a', 'b'}
     >>> set_b = ['c', 'd']
     >>> jaccard_similarity(set_a, set_b)
@@ -77,14 +98,15 @@ def jaccard_similarity(
             return intersection_length / union_length
 
         case list() | tuple() if isinstance(set_b, (list, tuple)):
-            intersection = [element for element in set_a if element in set_b]
+            unique_a = _unique_items(set_a)
+            unique_b = _unique_items(set_b)
+            intersection = [element for element in unique_a if element in unique_b]
 
             if alternative_union:
-                return len(intersection) / (len(set_a) + len(set_b))
+                return len(intersection) / (len(unique_a) + len(unique_b))
             else:
-                # Cast set_a to list because tuples cannot be mutated
-                union = list(set_a) + [
-                    element for element in set_b if element not in set_a
+                union = unique_a + [
+                    element for element in unique_b if element not in unique_a
                 ]
                 return len(intersection) / len(union)
     raise ValueError(
