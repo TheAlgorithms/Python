@@ -61,6 +61,14 @@ def rmsprop(
     True
     >>> rmsprop([1.0], [0.5], learning_rate=0.01)  # doctest: +ELLIPSIS
     [0.968...]
+    >>> rmsprop([1.0], [0.5], learning_rate=float("nan"))
+    Traceback (most recent call last):
+        ...
+    ValueError: learning_rate must be a finite positive number, got nan
+    >>> rmsprop([1.0], [0.5], learning_rate=0.01, epsilon=float("inf"))
+    Traceback (most recent call last):
+        ...
+    ValueError: epsilon must be a finite positive number, got inf
     """
     if len(params) != len(gradients):
         msg = (
@@ -68,14 +76,14 @@ def rmsprop(
             f"got {len(params)} and {len(gradients)}"
         )
         raise ValueError(msg)
-    if learning_rate <= 0:
-        msg = f"learning_rate must be positive, got {learning_rate}"
+    if not math.isfinite(learning_rate) or learning_rate <= 0:
+        msg = f"learning_rate must be a finite positive number, got {learning_rate}"
         raise ValueError(msg)
     if not 0.0 <= rho < 1.0:
         msg = f"rho must be in [0, 1), got {rho}"
         raise ValueError(msg)
-    if epsilon <= 0:
-        msg = f"epsilon must be positive, got {epsilon}"
+    if not math.isfinite(epsilon) or epsilon <= 0:
+        msg = f"epsilon must be a finite positive number, got {epsilon}"
         raise ValueError(msg)
 
     # Initialize moving average of squared gradients to zeros
