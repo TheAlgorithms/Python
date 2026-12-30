@@ -88,7 +88,10 @@ def _initialize_medoids(
 
 
 def _update_medoids(
-    data_matrix: ndarray, clusters: ndarray, n_clusters: int
+    data_matrix: ndarray,
+    clusters: ndarray,
+    n_clusters: int,
+    current_medoids: ndarray | None = None,
 ) -> ndarray:
     """
     Update medoids by minimizing intra-cluster distances.
@@ -97,6 +100,7 @@ def _update_medoids(
         data_matrix: Dataset.
         clusters: Cluster assignments.
         n_clusters: Number of clusters.
+        current_medoids: Optional current medoid indices to preserve for empty clusters.
 
     Returns:
         ndarray: Updated medoid indices.
@@ -105,8 +109,14 @@ def _update_medoids(
     >>> clusters = np.array([0, 0, 1])
     >>> _update_medoids(x, clusters, 2).shape
     (2,)
+    >>> _update_medoids(x, np.array([0, 0, 0]), 2, np.array([0, 2])).tolist()
+    [1, 2]
     """
-    new_medoids = np.zeros(n_clusters, dtype=int)
+    new_medoids = (
+        np.array(current_medoids, dtype=int, copy=True)
+        if current_medoids is not None
+        else np.zeros(n_clusters, dtype=int)
+    )
     for k in range(n_clusters):
         cluster_points = np.where(clusters == k)[0]
         if len(cluster_points) == 0:
@@ -157,7 +167,9 @@ def apply_k_medoids(
     for _ in range(max_iter):
         distances = _compute_distances(data_matrix, medoids)
         clusters = _assign_clusters(distances)
-        new_medoids = _update_medoids(data_matrix, clusters, n_clusters)
+        new_medoids = _update_medoids(
+            data_matrix, clusters, n_clusters, current_medoids=medoids
+        )
 
         if np.array_equal(medoids, new_medoids):
             break
