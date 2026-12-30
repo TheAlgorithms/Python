@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from math import exp, log
+from math import exp, isfinite, log
 
 
 class NaiveBayesTextClassifier:
@@ -27,12 +27,20 @@ class NaiveBayesTextClassifier:
     >>> NaiveBayesTextClassifier(alpha=0)
     Traceback (most recent call last):
     ...
-    ValueError: alpha must be greater than 0.
+    ValueError: alpha must be a finite number greater than 0.
+    >>> NaiveBayesTextClassifier(alpha=float("nan"))
+    Traceback (most recent call last):
+    ...
+    ValueError: alpha must be a finite number greater than 0.
+    >>> NaiveBayesTextClassifier(alpha=float("inf"))
+    Traceback (most recent call last):
+    ...
+    ValueError: alpha must be a finite number greater than 0.
     """
 
     def __init__(self, alpha: float = 1.0) -> None:
-        if alpha <= 0:
-            raise ValueError("alpha must be greater than 0.")
+        if not isfinite(alpha) or alpha <= 0:
+            raise ValueError("alpha must be a finite number greater than 0.")
 
         self.alpha = alpha
         self.classes_: list[str] = []
@@ -119,6 +127,12 @@ class NaiveBayesTextClassifier:
         >>> round(empty_probs['spam'], 3), round(empty_probs['ham'], 3)
         (0.5, 0.5)
 
+        An empty vocabulary falls back to class priors instead of dividing by zero.
+        >>> no_vocab = NaiveBayesTextClassifier()
+        >>> no_vocab.fit(["!!!", "..."], ["a", "b"])
+        >>> no_vocab.predict_proba("hello")
+        {'a': 0.5, 'b': 0.5}
+
         >>> NaiveBayesTextClassifier().predict_proba("hello")
         Traceback (most recent call last):
         ...
@@ -135,12 +149,15 @@ class NaiveBayesTextClassifier:
 
         for label in self.classes_:
             log_prob = self.class_log_prior_[label]
-            token_counts = self.class_token_counts_[label]
-            denominator = self.class_total_tokens_[label] + self.alpha * vocabulary_size
+            if vocabulary_size > 0:
+                token_counts = self.class_token_counts_[label]
+                denominator = (
+                    self.class_total_tokens_[label] + self.alpha * vocabulary_size
+                )
 
-            for token in tokens:
-                count = token_counts[token]
-                log_prob += log((count + self.alpha) / denominator)
+                for token in tokens:
+                    count = token_counts[token]
+                    log_prob += log((count + self.alpha) / denominator)
 
             log_posteriors[label] = log_prob
 
