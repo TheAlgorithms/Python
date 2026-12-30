@@ -19,12 +19,10 @@ def find_smallest_and_largest_words(input_string: str) -> tuple:
     >>> find_smallest_and_largest_words("OnlyOneWord")
     ('OnlyOneWord', 'OnlyOneWord')
     """
-    words = input_string.split()
+    stripped_words = (word.strip(".,!?()[]{}") for word in input_string.split())
+    words = [word for word in stripped_words if word]
     if not words:
         return None, None
-
-    # Handle punctuation and special characters
-    words = [word.strip(".,!?()[]{}") for word in words]
 
     smallest_word = min(words, key=len)
     largest_word = max(words, key=len)
