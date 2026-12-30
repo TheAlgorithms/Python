@@ -18,6 +18,8 @@ def get_check_digit(barcode: int) -> int:
     >>> [get_check_digit(x) for x in range(0, 100, 10)]
     [0, 7, 4, 1, 8, 5, 2, 9, 6, 3]
     """
+    if barcode < 0:
+        raise ValueError("The entered barcode has a negative value. Try again.")
     barcode //= 10  # exclude the last digit
     checker = False
     s = 0
@@ -50,7 +52,11 @@ def is_valid(barcode: int) -> bool:
         ...
     NameError: name 'dwefgiweuf' is not defined
     """
-    return len(str(barcode)) == 13 and get_check_digit(barcode) == barcode % 10
+    return (
+        barcode >= 0
+        and len(str(barcode)) == 13
+        and get_check_digit(barcode) == barcode % 10
+    )
 
 
 def get_barcode(barcode: str) -> int:
