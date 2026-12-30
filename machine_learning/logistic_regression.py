@@ -61,7 +61,8 @@ def sigmoid_function(z: float | np.ndarray) -> float | np.ndarray:
     array([0.68997448])
     >>> sigmoid_function(-1000.0)
     0.0
-    >>> sigmoid_function(np.array([-1000.0, 1000.0]))
+    >>> with np.errstate(over="raise"):
+    ...     sigmoid_function(np.array([-1000.0, 1000.0]))
     array([0., 1.])
     """
     z_arr = np.asarray(z, dtype=float)
