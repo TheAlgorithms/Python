@@ -15,10 +15,7 @@ speed_chart: dict[str, float] = {
 }
 
 speed_chart_inverse: dict[str, float] = {
-    "km/h": 1.0,
-    "m/s": 0.277777778,
-    "mph": 0.621371192,
-    "knot": 0.539956803,
+    unit: 1 / factor for unit, factor in speed_chart.items()
 }
 
 
