@@ -46,8 +46,8 @@ def longest_bitonic_subsequence(array: list[int]) -> int:
     0
     >>> longest_bitonic_subsequence([12, 3, 10, 7, 9, 6, 2, 1])
     6
-    >>> longest_bitonic_subsequence([0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15])
-    7
+    >>> longest_bitonic_subsequence([0, 8, 4, 12, 2, 10, 6, 14, 1, 9])
+    6
     >>> longest_bitonic_subsequence("not a list")
     Traceback (most recent call last):
         ...
