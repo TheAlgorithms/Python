@@ -59,8 +59,18 @@ def sigmoid_function(z: float | np.ndarray) -> float | np.ndarray:
     array([0.50249998, 0.50499983, 0.9836975 ])
     >>> sigmoid_function(np.array([0.8]))
     array([0.68997448])
+    >>> sigmoid_function(-1000.0)
+    0.0
+    >>> sigmoid_function(np.array([-1000.0, 1000.0]))
+    array([0., 1.])
     """
-    return 1 / (1 + np.exp(-z))
+    z_arr = np.asarray(z, dtype=float)
+    pos = z_arr >= 0
+    neg_exp = np.exp(np.where(pos, -z_arr, z_arr))
+    result = np.where(pos, 1 / (1 + neg_exp), neg_exp / (1 + neg_exp))
+    if np.ndim(z) == 0:
+        return float(result)
+    return result
 
 
 def cost_function(h: np.ndarray, y: np.ndarray) -> float:
