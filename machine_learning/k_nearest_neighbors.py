@@ -31,7 +31,7 @@ class KNN:
         """
         Create a kNN classifier using the given training data and class labels
         """
-        self.data = zip(train_data, train_target)
+        self.data = list(zip(train_data, train_target))
         self.labels = class_labels
 
     @staticmethod
@@ -57,6 +57,8 @@ class KNN:
         >>> point = np.array([1.2, 1.2])
         >>> knn.classify(point)
         'A'
+        >>> knn.classify(np.array([3.0, 3.0]), k=1)
+        'B'
         """
         # Distances of all points from the point to be classified
         distances = (
