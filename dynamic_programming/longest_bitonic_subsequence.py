@@ -54,7 +54,9 @@ def longest_bitonic_subsequence(array: list[int]) -> list[int]:
 
     peak = max(
         range(n),
-        key=lambda i: increasing_length[i] + decreasing_length[i] - 1,
+        key=lambda peak_index: (
+            increasing_length[peak_index] + decreasing_length[peak_index] - 1
+        ),
     )
 
     increasing_part = []
