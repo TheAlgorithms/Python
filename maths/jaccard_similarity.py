@@ -63,6 +63,13 @@ def jaccard_similarity(
     Traceback (most recent call last):
         ...
     ValueError: Set a and b must either both be sets or be either a list or a tuple.
+    >>> # Test symmetry with duplicates
+    >>> a = ['a', 'a']
+    >>> b = ['a', 'b']
+    >>> jaccard_similarity(a, b)
+    0.5
+    >>> jaccard_similarity(b, a)
+    0.5
     """
 
     match set_a:
@@ -77,15 +84,15 @@ def jaccard_similarity(
             return intersection_length / union_length
 
         case list() | tuple() if isinstance(set_b, (list, tuple)):
-            intersection = [element for element in set_a if element in set_b]
+            # Convert to sets to handle duplicates properly (Jaccard is defined on sets)
+            set_a_unique = set(set_a)
+            set_b_unique = set(set_b)
+            intersection = set_a_unique.intersection(set_b_unique)
 
             if alternative_union:
                 return len(intersection) / (len(set_a) + len(set_b))
             else:
-                # Cast set_a to list because tuples cannot be mutated
-                union = list(set_a) + [
-                    element for element in set_b if element not in set_a
-                ]
+                union = set_a_unique.union(set_b_unique)
                 return len(intersection) / len(union)
     raise ValueError(
         "Set a and b must either both be sets or be either a list or a tuple."
