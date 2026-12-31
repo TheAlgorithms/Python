@@ -98,6 +98,18 @@ class CircularQueue:
         Traceback (most recent call last):
            ...
         Exception: UNDERFLOW
+
+        A full queue can reuse the slot freed by a dequeue without losing FIFO order.
+
+        >>> queue = CircularQueue(3).enqueue("A").enqueue("B").enqueue("C")
+        >>> queue.dequeue()
+        'A'
+        >>> queue.enqueue("D").first()
+        'B'
+        >>> [queue.dequeue() for _ in range(3)]
+        ['B', 'C', 'D']
+        >>> queue.is_empty()
+        True
         """
         if self.size == 0:
             raise Exception("UNDERFLOW")
