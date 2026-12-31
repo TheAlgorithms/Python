@@ -266,6 +266,20 @@ class LRUCache[T, U]:
     def put(self, key: T, value: U) -> None:
         """
         Sets the value for the input key and updates the Double Linked List
+
+        Overwriting a key at capacity makes it the most recent entry.
+        Insert the next key before reading the updated one so a read
+        cannot mask a missed recency update.
+
+        >>> cache = LRUCache(2)
+        >>> cache.put("a", 1)
+        >>> cache.put("b", 2)
+        >>> cache.put("a", 3)
+        >>> cache.put("c", 4)
+        >>> cache.get("b") is None
+        True
+        >>> cache.get("a"), cache.get("c")
+        (3, 4)
         """
 
         if key not in self.cache:
