@@ -14,7 +14,9 @@ def calculate_waitingtime(
     arrival_time: list[int], burst_time: list[int], no_of_processes: int
 ) -> list[int]:
     """
-    Calculate the waiting time of each processes
+    Calculate each process's waiting time.
+
+    Raise ValueError for a negative process count or a nonpositive burst time.
 
     Return: The waiting time for each process.
     >>> calculate_waitingtime([0,1,2], [10, 5, 8], 3)
@@ -25,12 +27,15 @@ def calculate_waitingtime(
     [12, 0, 2]
     """
 
+    if no_of_processes < 0:
+        raise ValueError("The number of processes cannot be negative.")
+
     waiting_time = [0] * no_of_processes
     remaining_time = [0] * no_of_processes
 
-    # Initialize remaining_time to waiting_time.
-
     for i in range(no_of_processes):
+        if burst_time[i] <= 0:
+            raise ValueError("Burst times must be positive.")
         remaining_time[i] = burst_time[i]
     ready_process: list[int] = []
 
