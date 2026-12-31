@@ -5,7 +5,7 @@ https://en.wikipedia.org/wiki/Luhn_algorithm
 """
 
 
-def validate_initial_digits(credit_card_number: str) -> bool:  
+def validate_initial_digits(credit_card_number: str) -> bool:
     """
     Function to validate initial digits of a given credit card number.
     >>> valid = "4111111111111111 41111111111111 34 35 37 412345 523456 634567"
