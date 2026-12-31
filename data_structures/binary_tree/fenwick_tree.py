@@ -222,6 +222,19 @@ class FenwickTree:
         4
         >>> f.rank_query(11)
         5
+
+        An exact match includes trailing zeros. Changing the first positive
+        weight changes the rightmost prefix that fits the same budget.
+
+        >>> tree = FenwickTree([0, 0, 4, 0])
+        >>> tree.rank_query(0), tree.rank_query(4)
+        (1, 3)
+        >>> tree.update(2, 0)
+        >>> tree.rank_query(0)
+        3
+        >>> tree.add(0, 2)
+        >>> tree.rank_query(0), tree.rank_query(2)
+        (-1, 3)
         """
         value -= self.tree[0]
         if value < 0:
