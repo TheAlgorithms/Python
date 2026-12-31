@@ -28,6 +28,23 @@ class DisjointSet:
         True
         >>> A.merge(0, 1)
         False
+
+        Merge through a non-root member of the higher-ranked set. Repeating
+        the union must not count the same items twice.
+
+        >>> sets = DisjointSet([2, 3, 7])
+        >>> sets.merge(0, 1)
+        True
+        >>> sets.max_set
+        7
+        >>> sets.merge(0, 2)
+        True
+        >>> sets.set_counts[sets.get_parent(2)], sets.max_set
+        (12, 12)
+        >>> sets.merge(2, 1)
+        False
+        >>> sum(sets.set_counts), sets.max_set
+        (12, 12)
         """
         src_parent = self.get_parent(src)
         dst_parent = self.get_parent(dst)
