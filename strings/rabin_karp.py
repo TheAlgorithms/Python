@@ -20,6 +20,16 @@ def rabin_karp(pattern: str, text: str) -> bool:
         length as the pattern
         calculating the hash of the text within the window compare it with the hash
         of the pattern. Only testing equality if the hashes match
+
+    With base 256, "aŁ" and "bA" have the same hash because
+    ord("Ł") - ord("A") == 256. Reject the collision and keep searching.
+
+    >>> rabin_karp("bA", "aŁ")
+    False
+    >>> rabin_karp("bA", "aŁbA")
+    True
+    >>> rabin_karp("bA", "xaŁ")
+    False
     """
     p_len = len(pattern)
     t_len = len(text)
