@@ -23,8 +23,8 @@ def exponential_moving_average(
     (10.1, 20.02, 30.003)
 
     :param stock_prices: A stream of stock prices
-    :param window_size: The number of stock prices that will trigger a new calculation
-                        of the exponential average (window_size > 0)
+    :param window_size: The positive span used to calculate the smoothing factor.
+                        The first price initializes the average.
     :return: Yields a sequence of exponential moving averages
 
     Formula:
@@ -53,10 +53,6 @@ def exponential_moving_average(
     for i, stock_price in enumerate(stock_prices):
         if i == 0 or window_size == 1:
             moving_average = stock_price
-        elif i <= window_size:
-            # Assigning simple moving average till the window_size for the first time
-            # is reached
-            moving_average = (moving_average + stock_price) * 0.5
         else:
             # Calculating exponential moving average based on current timestamp data
             # point and previous exponential average value
