@@ -49,6 +49,17 @@ class PersistentSegmentTree:
         >>> version_2 = pst.update(version_1, 3, 6)  # Update index 3 to 6 in version_1
         >>> pst.query(version_2, 0, 3)  # Query sum of all elements in newest version
         15
+
+        Branch from the original version after two updates. The new branch must
+        not inherit either update or change the earlier versions.
+
+        >>> branch = pst.update(0, 0, -1)
+        >>> pst.query(branch, 0, 3)
+        8
+        >>> pst.query(branch, 1, 3)
+        9
+        >>> [pst.query(version, 0, 3) for version in (0, version_1, version_2)]
+        [10, 13, 15]
         """
         new_root = self._update(self.roots[version], 0, self.n - 1, index, value)
         self.roots.append(new_root)
