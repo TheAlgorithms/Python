@@ -9,6 +9,8 @@ def get_check_digit(barcode: int) -> int:
     and then computing to reach the actual last digit from the remaining
     12 digits.
 
+    Raises ValueError if the barcode is negative.
+
     >>> get_check_digit(8718452538119)
     9
     >>> get_check_digit(87184523)
@@ -36,8 +38,7 @@ def get_check_digit(barcode: int) -> int:
 
 def is_valid(barcode: int) -> bool:
     """
-    Checks for length of barcode and last-digit
-    Returns boolean value of validity of barcode
+    Check the length and check digit of a barcode. Negative barcodes are invalid.
 
     >>> is_valid(8718452538119)
     True
