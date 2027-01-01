@@ -81,7 +81,9 @@ def initialize_distance_matrix(
                     f"nodes {node_index} and {neighbor_index}."
                 )
                 raise ValueError(error_message)
-            distance_matrix[node_index, neighbor_index] = edge_weight
+            distance_matrix[node_index, neighbor_index] = min(
+                distance_matrix[node_index, neighbor_index], edge_weight
+            )
 
     return distance_matrix
 
