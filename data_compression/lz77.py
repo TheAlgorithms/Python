@@ -81,6 +81,16 @@ class LZ77Compressor:
         '[(0, 0, a), (0, 0, b), (2, 2, c), (4, 3, a), (2, 2, a)]'
         >>> str(lz77_compressor.compress("aacaacabcabaaac"))
         '[(0, 0, a), (1, 1, c), (3, 4, b), (3, 3, a), (1, 2, c)]'
+        >>> lz77_compressor.compress("aa")
+        [(0, 0, a), (1, 1, )]
+        >>> lz77_compressor.decompress(lz77_compressor.compress("aa"))
+        'aa'
+        >>> lz77_compressor.decompress(lz77_compressor.compress("abcabc"))
+        'abcabc'
+        >>> lz77_compressor.decompress(
+        ...     lz77_compressor.compress("a" * 1500)
+        ... ) == "a" * 1500
+        True
         """
 
         output = []
@@ -158,6 +168,8 @@ class LZ77Compressor:
             ValueError: We need some text to work with.
             >>> lz77_compressor._find_encoding_token("abc", "").offset
             0
+            >>> lz77_compressor._find_encoding_token("a", "a")
+            (1, 1, )
         """
 
         if not text:
@@ -178,7 +190,8 @@ class LZ77Compressor:
                 if found_length >= length:
                     offset, length = found_offset, found_length
 
-        return Token(offset, length, text[length])
+        indicator = text[length] if length < len(text) else ""
+        return Token(offset, length, indicator)
 
     def _match_length_from_index(
         self, text: str, window: str, text_index: int, window_index: int
@@ -202,12 +215,20 @@ class LZ77Compressor:
             >>> lz77_compressor._match_length_from_index("adabrarrarrad",
             ...     "cabrac", 0, 1)
             1
+            >>> lz77_compressor._match_length_from_index("rarra", "adabrar", 0, 4)
+            5
         """
-        if not text or text[text_index] != window[window_index]:
-            return 0
-        return 1 + self._match_length_from_index(
-            text, window + text[text_index], text_index + 1, window_index + 1
-        )
+        match_length = 0
+        while (
+            text_index < len(text)
+            and window_index < len(window)
+            and text[text_index] == window[window_index]
+        ):
+            window += text[text_index]
+            text_index += 1
+            window_index += 1
+            match_length += 1
+        return match_length
 
 
 if __name__ == "__main__":
