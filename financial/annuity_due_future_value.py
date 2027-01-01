@@ -17,12 +17,16 @@ if you make a regular deposit at the beginning of each term
 for saving with a fixed period and interest rate.
 """
 
+from math import expm1, log1p
+
 
 def annuity_due_future_value(
     term_payment: float, number_of_payments: int, term_interest_rate: float
 ) -> float:
     """
-    Calculate the future value of the given annuity due
+    Calculate the future value of the given annuity due.
+    At zero interest, the final balance is the sum of the payments.
+
     :param term_payment: payment made at the beginning of each term
     :param number_of_payments: the number of payments
     :param term_interest_rate: the interest rate for each term
@@ -39,9 +43,17 @@ def annuity_due_future_value(
     63002.5
     """
 
-    annuity_factor = (
-        ((1 + term_interest_rate) ** number_of_payments) - 1
-    ) / term_interest_rate
+    if term_interest_rate == 0:
+        return term_payment * number_of_payments
+
+    if term_interest_rate > -1:
+        # Compute (1 + rate) ** n - 1 without losing small changes near zero.
+        growth = expm1(number_of_payments * log1p(term_interest_rate))
+    else:
+        # Keep integer powers for rates outside the domain of log1p.
+        growth = (1 + term_interest_rate) ** number_of_payments - 1
+
+    annuity_factor = growth / term_interest_rate
     future_value = term_payment * annuity_factor * (1 + term_interest_rate)
     return future_value
 
