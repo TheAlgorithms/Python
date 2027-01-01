@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from math import sqrt
 
 
 def assign_ranks(data: Sequence[float]) -> list[float]:
@@ -42,8 +43,9 @@ def calculate_spearman_rank_correlation(
 
     :param variable_1: List of floats representing the first variable.
     :param variable_2: List of floats representing the second variable.
-    :return: Spearman's rank correlation coefficient.
-    :raises ValueError: If less than 2 data points are provided.
+    :return: Spearman's rank correlation coefficient rounded to one decimal place.
+    :raises ValueError: If the inputs have different lengths, contain fewer than
+                        two pairs, or either input is constant.
 
     Example Usage:
 
@@ -71,22 +73,24 @@ def calculate_spearman_rank_correlation(
     """
     n = len(variable_1)
 
+    if n != len(variable_2):
+        raise ValueError("Both variables must have the same length")
     if n < 2:
         raise ValueError("Need at least 2 data points to calculate correlation")
 
-    rank_var1 = assign_ranks(variable_1)
-    rank_var2 = assign_ranks(variable_2)
+    # Spearman's rho is the Pearson correlation of the ranks. Averaging tied
+    # ranks preserves the mean rank but changes the sum of squared deviations.
+    mean_rank = (n + 1) / 2
+    centered_1 = [rank - mean_rank for rank in assign_ranks(variable_1)]
+    centered_2 = [rank - mean_rank for rank in assign_ranks(variable_2)]
 
-    # Calculate differences of ranks
-    d = [rx - ry for rx, ry in zip(rank_var1, rank_var2)]
+    sum_squares_1 = sum(rank**2 for rank in centered_1)
+    sum_squares_2 = sum(rank**2 for rank in centered_2)
+    if not sum_squares_1 or not sum_squares_2:
+        raise ValueError("Rank correlation is undefined for a constant variable")
 
-    # Calculate the sum of squared differences
-    d_squared = sum(di**2 for di in d)
-
-    # Calculate the Spearman's rank correlation coefficient
-    rho = 1 - (6 * d_squared) / (n * (n**2 - 1))
-
-    return round(rho, 1)  # rounding to avoid floating point arithmetic issues
+    cross_product = sum(x * y for x, y in zip(centered_1, centered_2, strict=True))
+    return round(cross_product / sqrt(sum_squares_1 * sum_squares_2), 1)
 
 
 if __name__ == "__main__":
