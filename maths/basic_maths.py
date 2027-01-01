@@ -92,6 +92,8 @@ def sum_of_divisors(n: int) -> int:
             n = int(n / i)
         if temp > 1:
             s *= (i**temp - 1) / (i - 1)
+    if n > 1:
+        s *= n + 1
     return int(s)
 
 
