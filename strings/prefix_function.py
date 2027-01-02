@@ -44,18 +44,24 @@ def prefix_function(input_string: str) -> list:
 def longest_prefix(input_str: str) -> int:
     """
     Prefix-function use case
-    Finding longest prefix which is suffix as well
+    Find the length of the longest proper prefix that is also a suffix.
 
     >>> longest_prefix("aabcdaabc")
     4
     >>> longest_prefix("asdasdad")
-    4
+    0
+    >>> longest_prefix("aaaaab")
+    0
+    >>> longest_prefix("aaaa")
+    3
+    >>> longest_prefix("")
+    0
     >>> longest_prefix("abcab")
     2
     """
 
-    # just returning maximum value of the array gives us answer
-    return max(prefix_function(input_str))
+    # Earlier entries describe shorter strings, not the entire input.
+    return prefix_function(input_str)[-1] if input_str else 0
 
 
 if __name__ == "__main__":
