@@ -18,6 +18,8 @@ regular deposit at the end of each term for saving with a fixed period and
 interest rate.
 """
 
+import math
+
 
 def ordinary_annuity_future_value(
     term_payment: float, number_of_payments: int, term_interest_rate: float
@@ -38,11 +40,23 @@ def ordinary_annuity_future_value(
     15937.42
     >>> round(ordinary_annuity_future_value(1000, 20, 0.10), 2)
     57275.0
+    >>> ordinary_annuity_future_value(1000, 10, 0.0)
+    10000.0
+    >>> round(ordinary_annuity_future_value(1000, 10, 1e-16), 2)
+    10000.0
     """
+    if term_interest_rate == 0:
+        return float(term_payment * number_of_payments)
 
-    annuity_factor = (
-        ((1 + term_interest_rate) ** number_of_payments) - 1
-    ) / term_interest_rate
+    if term_interest_rate > -1:
+        annuity_factor = (
+            math.expm1(number_of_payments * math.log1p(term_interest_rate))
+            / term_interest_rate
+        )
+    else:
+        annuity_factor = (
+            ((1 + term_interest_rate) ** number_of_payments) - 1
+        ) / term_interest_rate
     future_value = term_payment * annuity_factor
     return future_value
 
