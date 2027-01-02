@@ -52,7 +52,8 @@ def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:
     # the average of the two middle elements as the median.
     middle1 = merged[total // 2 - 1]
     middle2 = merged[total // 2]
-    return (float(middle1) + float(middle2)) / 2.0
+    # Add integers before division so rounding cannot erase a small difference.
+    return (middle1 + middle2) / 2
 
 
 if __name__ == "__main__":
