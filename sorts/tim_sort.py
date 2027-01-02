@@ -95,18 +95,21 @@ def merge[T: Comparable](left: list[T], right: list[T]) -> list[T]:
 
     Complexity:
         Time: ``O(n + m)`` where ``n`` and ``m`` are the input lengths.
-        Space: ``O(n + m)`` because recursive slicing creates new lists.
+        Space: ``O(n + m)`` for the merged list and the remaining slice.
     """
-    if not left:
-        return right
+    merged: list[T] = []
+    left_index = right_index = 0
+    while left_index < len(left) and right_index < len(right):
+        if left[left_index] < right[right_index]:
+            merged.append(left[left_index])
+            left_index += 1
+        else:
+            merged.append(right[right_index])
+            right_index += 1
 
-    if not right:
-        return left
-
-    if left[0] < right[0]:
-        return [left[0], *merge(left[1:], right)]
-
-    return [right[0], *merge(left, right[1:])]
+    merged.extend(left[left_index:])
+    merged.extend(right[right_index:])
+    return merged
 
 
 def tim_sort[T: Comparable](lst: Sequence[T]) -> list[T]:
